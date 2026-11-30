@@ -1,6 +1,6 @@
 # Design
 
-The visual rules for Nouri and why each one was chosen. UI work happens in Cursor, which reads the short version in `.cursor/rules/design-system.mdc`; ownership and open work are in `docs/handoff-ui.md`. Tokens live in `src/app/globals.css`; change them there, not in components.
+The visual rules for Nouri and why each one was chosen. UI work happens in Cursor, which reads the short version in `.cursor/rules/design-system.mdc`; ownership and open work are in `docs/handoff-ui.md`. A browsable copy lives in Claude Design (link in `docs/handoff-ui.md`); this file wins when they differ. Tokens live in `src/app/globals.css`; change them there, not in components.
 
 ## What the app is for
 
