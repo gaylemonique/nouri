@@ -101,7 +101,7 @@ Email and password through Supabase Auth. There is no server, so the app decides
 - Email confirmation is off (`enable_confirmations = false` in `supabase/config.toml`), so anyone can sign up with an address they don't own.
 - There is no password reset.
 
-With SMTP in place: turn confirmation back on, add password reset, and consider switching to a 6-digit email code so the native app needs no deep links. Auth settings live in `supabase/config.toml`; preview with `npx supabase config diff` and apply with `npx supabase config push`.
+With SMTP in place: turn confirmation back on, add password reset, and consider switching to a 6-digit email code so the native app needs no deep links. Auth settings live in `supabase/config.toml`; preview with `npx supabase config diff` and apply with `npx supabase config push`, from a CLI linked to the project (see Working on the backend).
 
 ## Database
 
@@ -162,11 +162,18 @@ AGENTS.md            rules for anyone (human or agent) writing code here
 
 ## Working on the backend
 
-You need Node 20 or newer and access to the Supabase project. The CLI runs through `npx`, so there is nothing to install globally.
+The app uses the Supabase project `elnodgefavgbuouuserh` (named `nouri`). It replaced `ccscnnfznebycaxaqegr` in November 2026, after that free project paused itself and stopped responding. The old project is no longer used.
+
+There are two ways to work on the backend:
+
+- **Supabase MCP server.** `.mcp.json` points an agent's Supabase tools at this project. Sign in once when the client asks. It can apply migrations, run SQL (including the checks in `supabase/tests`), generate types, read logs and run the advisors. It cannot change auth settings.
+- **Supabase CLI**, logged in to the Supabase account that owns the project. You need it to push auth settings from `supabase/config.toml`. Until it is relinked, auth settings for this project were set by hand in the dashboard to match `config.toml`: email confirmation off and a minimum password length of 8.
+
+You need Node 20 or newer. The CLI runs through `npx`, so there is nothing to install globally.
 
 ```bash
-npx supabase login
-npx supabase link <project-ref>
+npx supabase login                 # with the account that owns elnodgefavgbuouuserh
+npx supabase link --project-ref elnodgefavgbuouuserh
 
 # apply migrations to the linked project
 npx supabase db push --remote
