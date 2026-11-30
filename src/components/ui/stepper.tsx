@@ -26,7 +26,7 @@ export function Stepper({
       <button type="button" className={button} aria-label={`Less ${label.toLowerCase()}`} disabled={value <= min} onClick={() => onChange(clamp(value - step))}>
         <Minus aria-hidden size={18} />
       </button>
-      <output aria-live="polite" className="min-w-10 text-center text-lg font-semibold">
+      <output aria-live="polite" className="min-w-10 text-center text-lg font-bold">
         {formatQuantity(value)}
       </output>
       <button type="button" className={button} aria-label={`More ${label.toLowerCase()}`} disabled={value >= max} onClick={() => onChange(clamp(value + step))}>

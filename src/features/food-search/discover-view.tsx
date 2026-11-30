@@ -56,9 +56,9 @@ export function DiscoverView() {
       <ScreenHeader title="Discover" kicker={isMeal(mealParam) ? `Adding to ${mealLabel(meal)}${dayNote}` : undefined} />
 
       {added ? (
-        <p role="status" className="mb-4 flex items-center justify-between gap-3 rounded-lg bg-line/50 px-3 py-2 text-sm">
+        <p role="status" className="mb-4 flex items-center justify-between gap-3 rounded-xl bg-line/50 px-3 py-2 text-sm">
           <span>{added}</span>
-          <Link href={dayNote && logDate ? `/diary/?date=${logDate}` : "/diary/"} className="shrink-0 font-medium text-accent">
+          <Link href={dayNote && logDate ? `/diary/?date=${logDate}` : "/diary/"} className="shrink-0 font-semibold text-accent">
             Open diary
           </Link>
         </p>
@@ -72,7 +72,7 @@ export function DiscoverView() {
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder="Search sinigang, kanin, saging..."
-          className="h-12 w-full rounded-lg border border-line bg-surface pr-3 pl-10 text-base placeholder:text-ink-muted"
+          className="h-12 w-full rounded-xl border border-line bg-surface pr-3 pl-10 text-base placeholder:text-ink-muted"
         />
       </label>
 
@@ -84,7 +84,7 @@ export function DiscoverView() {
         <Browse onOpen={open} />
       ) : !online && !results.data ? (
         <div role="status" className="rounded-card border border-line px-4 py-6 text-center">
-          <p className="font-medium">Search needs a connection</p>
+          <p className="font-semibold">Search needs a connection</p>
           <p className="mt-1 text-sm text-ink-muted">Clear the search to see your recent foods and the Filipino dishes, which work offline.</p>
         </div>
       ) : results.isError ? (
@@ -100,7 +100,7 @@ export function DiscoverView() {
         </section>
       ) : (
         <div className="rounded-card border border-line px-4 py-6 text-center">
-          <p className="font-medium">{query.trim() ? `No food matches “${query.trim()}”` : "No foods of this type yet"}</p>
+          <p className="font-semibold">{query.trim() ? `No food matches “${query.trim()}”` : "No foods of this type yet"}</p>
           <p className="mt-1 text-sm text-ink-muted">
             {query.trim() ? "Try the Tagalog or English name, or a shorter word." : "The catalog is still small. Try another type."}
           </p>
@@ -136,9 +136,9 @@ function Browse({ onOpen }: { onOpen: (f: CatalogFood) => void }) {
 function Problem({ onRetry }: { onRetry: () => void }) {
   return (
     <div role="alert" className="rounded-card border border-line px-4 py-6 text-center">
-      <p className="font-medium">Couldn&apos;t load foods</p>
+      <p className="font-semibold">Couldn&apos;t load foods</p>
       <p className="mt-1 text-sm text-ink-muted">Check your connection, then try again.</p>
-      <button type="button" onClick={onRetry} className="mt-3 h-11 px-4 text-sm font-medium text-accent">
+      <button type="button" onClick={onRetry} className="mt-3 h-11 px-4 text-sm font-semibold text-accent">
         Try again
       </button>
     </div>
@@ -155,13 +155,13 @@ function FoodList({ foods, onOpen }: { foods: CatalogFood[]; onOpen: (f: Catalog
           <li key={food.id}>
             <button type="button" onClick={() => onOpen(food)} className="flex min-h-14 w-full items-center gap-3 py-2.5 text-left">
               <span className="min-w-0 flex-1">
-                <span className="block truncate font-medium">{food.name}</span>
+                <span className="block truncate font-semibold">{food.name}</span>
                 <span className="block text-sm text-ink-muted">
                   {serving ? `${serving.name} · ${formatGrams(serving.grams)} g` : "Per 100 g"}
                   {food.verification === "estimated" ? " · Estimated" : null}
                 </span>
               </span>
-              <span className="text-sm font-semibold">{formatKcal(kcal ?? food.per100.calories)} kcal</span>
+              <span className="text-sm font-bold">{formatKcal(kcal ?? food.per100.calories)} kcal</span>
             </button>
           </li>
         );

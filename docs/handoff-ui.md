@@ -4,7 +4,7 @@ From 2026-11-30, design, UI and frontend work on Nouri is done in Cursor. Backen
 
 Cursor picks up `AGENTS.md` and the rules in `.cursor/rules/` (`design-system.mdc`, `frontend.mdc`) on its own. The full visual rules and their reasons are in `docs/design.md`.
 
-The same system is also published in Claude Design as "Nouri" (https://claude.ai/artifact/DQmtoQrUDHQTy82yweU84E, private until shared from its Share menu): tokens in both themes, type, the brand book, the screen map and the 11 shared components with guidelines and static previews. The code and `docs/design.md` stay the source of truth. When a token, type style or component changes here, update it there too, or ask Claude to re-sync it from the repo.
+The same system is also published in Claude Design as "Nouri" (https://claude.ai/artifact/DQmtoQrUDHQTy82yweU84E, private until shared from its Share menu): tokens in both themes, type, the brand book, the screen map and the 11 shared components with guidelines and static previews. It and the app both use the playful direction applied on 2026-11-30: butter cream, pandan green, soft tomato, mango and ube tints, Nunito and Fredoka. The code and `docs/design.md` stay the source of truth. When a token, type style or component changes here, update it there too, or ask Claude to re-sync it from the repo.
 
 ## Who owns what
 

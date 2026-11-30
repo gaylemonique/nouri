@@ -38,9 +38,9 @@ export function AuthGate({ children }: { children: ReactNode }) {
   if (profile.isError && !profile.data) {
     return (
       <div className="mx-auto max-w-md px-4 pt-24 text-center">
-        <p className="font-medium">Couldn&apos;t load your profile.</p>
+        <p className="font-semibold">Couldn&apos;t load your profile.</p>
         <p className="mt-1 text-sm text-ink-muted">Check your connection, then try again.</p>
-        <button type="button" onClick={() => void profile.refetch()} className="mt-5 h-11 w-full rounded-lg bg-accent font-semibold text-accent-ink">
+        <button type="button" onClick={() => void profile.refetch()} className="mt-5 h-11 w-full rounded-xl bg-accent font-bold text-accent-ink">
           Try again
         </button>
         <button type="button" onClick={() => void signOut()} className="mt-2 h-11 w-full text-sm text-ink-muted hover:text-ink">

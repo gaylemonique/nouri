@@ -41,9 +41,9 @@ export function DeleteAccount({ email }: { email: string | undefined }) {
 
   return (
     <section ref={panel} aria-label="Delete account" className="scroll-mb-24 space-y-3 rounded-card border border-ink p-4">
-      <h2 className="font-medium">Delete your account?</h2>
+      <h2 className="font-semibold">Delete your account?</h2>
       <p className="text-sm leading-relaxed">
-        This deletes {email ? <span className="font-medium">{email}</span> : "your account"}, your profile, your targets and every diary
+        This deletes {email ? <span className="font-semibold">{email}</span> : "your account"}, your profile, your targets and every diary
         entry, on the server and on this phone. It can&apos;t be undone.
       </p>
       {!online ? <p className="text-sm text-ink-muted">You&apos;re offline. Deleting needs a connection.</p> : null}
@@ -56,7 +56,7 @@ export function DeleteAccount({ email }: { email: string | undefined }) {
         type="button"
         onClick={() => void confirm()}
         disabled={busy || !online}
-        className="h-12 w-full rounded-lg bg-ink font-semibold text-paper disabled:opacity-50"
+        className="h-12 w-full rounded-xl bg-ink font-bold text-paper disabled:opacity-50"
       >
         {busy ? "Deleting…" : "Delete my account and data"}
       </button>

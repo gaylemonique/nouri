@@ -32,11 +32,13 @@ export function BottomNav() {
               <Link
                 href={href}
                 aria-current={active ? "page" : undefined}
-                className={`flex min-h-14 flex-col items-center justify-center gap-1 text-[0.6875rem] font-medium transition-colors duration-150 ${
+                className={`flex min-h-14 flex-col items-center justify-center gap-1 text-[0.6875rem] font-semibold transition-colors duration-150 ${
                   active ? "text-accent" : "text-ink-muted hover:text-ink"
                 }`}
               >
-                <Icon aria-hidden size={22} strokeWidth={active ? 2.1 : 1.6} />
+                <span className={`grid h-7 w-14 place-items-center rounded-full transition-colors duration-150 ${active ? "bg-accent-soft" : ""}`}>
+                  <Icon aria-hidden size={22} strokeWidth={active ? 2.1 : 1.6} />
+                </span>
                 {label}
               </Link>
             </li>

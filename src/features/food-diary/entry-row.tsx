@@ -18,13 +18,13 @@ export function EntryRow({ entry, onOpen }: { entry: DayEntry; onOpen: () => voi
   const body = (
     <>
       <span className="min-w-0 flex-1">
-        <span className="block truncate font-medium">{entry.foodName}</span>
+        <span className="block truncate font-semibold">{entry.foodName}</span>
         <span className="block text-sm text-ink-muted">
           {amountLabel(entry)}
           {entry.status === "pending" ? (online ? " · Saving…" : " · Waiting for connection") : null}
         </span>
       </span>
-      <span className="text-sm font-semibold">{formatKcal(entry.consumed.calories)}</span>
+      <span className="text-sm font-bold">{formatKcal(entry.consumed.calories)}</span>
     </>
   );
 
@@ -41,7 +41,7 @@ export function EntryRow({ entry, onOpen }: { entry: DayEntry; onOpen: () => voi
       <div className="flex items-center gap-3">{body}</div>
       <div className="mt-1 flex items-center gap-1 text-sm">
         <span className="mr-auto">Not saved. The server refused this entry.</span>
-        <button type="button" onClick={() => syncQueue.retry(entry.id)} className="h-11 px-2 font-medium text-accent">
+        <button type="button" onClick={() => syncQueue.retry(entry.id)} className="h-11 px-2 font-semibold text-accent">
           Retry
         </button>
         <button type="button" onClick={() => syncQueue.discard(entry.id)} className="h-11 px-2 text-ink-muted hover:text-ink">

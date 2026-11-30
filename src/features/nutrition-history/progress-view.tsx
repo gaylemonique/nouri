@@ -39,9 +39,9 @@ export function ProgressView() {
 
       {isError && !days ? (
         <div role="alert" className="rounded-card border border-line px-4 py-6 text-center">
-          <p className="font-medium">Couldn&apos;t load your history</p>
+          <p className="font-semibold">Couldn&apos;t load your history</p>
           <p className="mt-1 text-sm text-ink-muted">Check your connection, then try again.</p>
-          <button type="button" onClick={() => void refetch()} className="mt-2 h-11 px-4 text-sm font-medium text-accent">
+          <button type="button" onClick={() => void refetch()} className="mt-2 h-11 px-4 text-sm font-semibold text-accent">
             Try again
           </button>
         </div>
@@ -56,7 +56,7 @@ export function ProgressView() {
       ) : target === null ? (
         <p className="rounded-card border border-line px-4 py-6 text-center text-sm">
           Progress compares each day with your calorie target.{" "}
-          <Link href="/profile/" className="font-medium text-accent">
+          <Link href="/profile/" className="font-semibold text-accent">
             Set a target in Profile
           </Link>
         </p>
@@ -96,7 +96,7 @@ function Week({ days, target }: { days: ProgressDay[]; target: number }) {
           <p className="mb-4 text-sm text-ink-muted">No finished days logged this week yet. Each day you log shows up here.</p>
         ) : (
           <p className="mb-4 text-sm">
-            <span className="text-2xl font-semibold">{formatKcal(summary.average)}</span>
+            <span className="font-display text-2xl font-bold">{formatKcal(summary.average)}</span>
             <span className="text-ink-muted">
               {" "}
               kcal a day on {summary.logged === 1 ? "1 logged day" : `${summary.logged} logged days`} ·{" "}
@@ -113,7 +113,7 @@ function Week({ days, target }: { days: ProgressDay[]; target: number }) {
               ) : (
                 <div
                   key={i}
-                  className={`rounded-t-md ${overTarget(d.calories, target) ? "bg-ink" : "bg-accent"} ${i === days.length - 1 ? "" : "opacity-80"}`}
+                  className={`rounded-t-lg ${overTarget(d.calories, target) ? "bg-ink" : "bg-accent"} ${i === days.length - 1 ? "" : "opacity-80"}`}
                   style={{ height: `${Math.max((d.calories / scale) * 100, 1)}%` }}
                 />
               ),
@@ -122,7 +122,7 @@ function Week({ days, target }: { days: ProgressDay[]; target: number }) {
         </div>
         <div aria-hidden className="mt-2 grid grid-cols-7 gap-2 text-center text-xs text-ink-muted">
           {days.map((d, i) => (
-            <span key={i} className={i === days.length - 1 ? "font-semibold text-ink" : ""}>
+            <span key={i} className={i === days.length - 1 ? "font-bold text-ink" : ""}>
               {weekdayLetter.format(d.date)}
             </span>
           ))}
@@ -153,7 +153,7 @@ function Week({ days, target }: { days: ProgressDay[]; target: number }) {
             <ul className="mt-3 grid grid-cols-3 gap-2 text-sm">
               {macroKcal.map((m) => (
                 <li key={m.label}>
-                  <span className="block font-semibold">{Math.round((m.kcal / macroSum) * 100)}%</span>
+                  <span className="block font-bold">{Math.round((m.kcal / macroSum) * 100)}%</span>
                   <span className="flex items-center gap-1.5 text-ink-muted">
                     <span aria-hidden className={`inline-block h-2.5 w-1 rounded-full ${m.fill}`} />
                     {m.label}
@@ -189,7 +189,7 @@ function Month({ days, target }: { days: ProgressDay[]; target: number }) {
       <section>
         <SectionTitle>Days within your calorie target</SectionTitle>
         <p className="mb-4 text-sm">
-          <span className="text-2xl font-semibold">{summary.within}</span>
+          <span className="font-display text-2xl font-bold">{summary.within}</span>
           <span className="text-ink-muted">
             {" "}
             of {summary.logged === 1 ? "1 logged day" : `${summary.logged} logged days`} within 10% of target
@@ -212,8 +212,8 @@ function Month({ days, target }: { days: ProgressDay[]; target: number }) {
               <li
                 key={i}
                 aria-label={`${longDate.format(d.date)}: ${label}`}
-                className={`grid aspect-square place-items-center rounded-md text-xs ${
-                  isToday ? "border-2 border-ink font-semibold text-ink" : STATUS[status].cell
+                className={`grid aspect-square place-items-center rounded-lg text-xs ${
+                  isToday ? "border-2 border-ink font-bold text-ink" : STATUS[status].cell
                 }`}
               >
                 {d.date.getDate()}

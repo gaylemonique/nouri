@@ -31,7 +31,7 @@ export function OnboardingView() {
     <>
       <header className="pt-10 pb-6">
         <p className="text-sm text-ink-muted">{session.user.email}</p>
-        <h1 className="font-display text-[2rem] leading-tight tracking-[-0.01em]">Set your daily targets</h1>
+        <h1 className="font-display text-[2rem] font-bold leading-tight">Set your daily targets</h1>
         <p className="mt-2 text-ink-muted">Home and Progress compare each day with these. You can change them any time in Profile.</p>
       </header>
       <OnboardingForm userId={userId} initialGoals={goals.data ?? null} initialName={profile.data?.display_name ?? null} error={error} setError={setError} />

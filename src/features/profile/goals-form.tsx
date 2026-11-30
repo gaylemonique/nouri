@@ -108,10 +108,10 @@ export function GoalsForm({
       />
 
       <fieldset className="space-y-3">
-        <legend className="text-sm font-medium">Protein, carbs and fat</legend>
+        <legend className="text-sm font-semibold">Protein, carbs and fat</legend>
         <p className="text-sm text-ink-muted">
           Optional. Leave a box empty to track it without a target.{" "}
-          <button type="button" onClick={fillFromCalories} className="font-medium text-accent underline-offset-2 hover:underline">
+          <button type="button" onClick={fillFromCalories} className="font-semibold text-accent underline-offset-2 hover:underline">
             Fill from calories
           </button>{" "}
           uses 25% protein, 50% carbs and 25% fat as a starting point.
@@ -124,7 +124,7 @@ export function GoalsForm({
       </fieldset>
 
       {submitError ? (
-        <p role="alert" className="rounded-lg border border-ink px-3 py-2 text-sm">
+        <p role="alert" className="rounded-xl border border-ink px-3 py-2 text-sm">
           {submitError}
         </p>
       ) : null}
@@ -132,7 +132,7 @@ export function GoalsForm({
       <button
         type="submit"
         disabled={isSubmitting}
-        className="h-12 w-full rounded-lg bg-accent font-semibold text-accent-ink disabled:opacity-60"
+        className="h-12 w-full rounded-xl bg-accent font-bold text-accent-ink disabled:opacity-60"
       >
         {isSubmitting ? "Saving…" : submitLabel}
       </button>

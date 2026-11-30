@@ -1,31 +1,40 @@
 @import "tailwindcss";
 
-/* Tokens. Reasons for each choice are in docs/design.md. */
+/* Tokens. Reasons for each choice are in docs/design.md. Mirrored in the
+   Nouri design system in Claude Design (link in docs/handoff-ui.md). */
 :root {
-  --paper: #f6f3ec;
-  --surface: #fffdf8;
-  --ink: #23211e;
-  --ink-muted: #67625a;
-  --line: #e2dccf;
-  --accent: #4b6646;
-  --accent-ink: #fffdf8;
-  --protein: #9a5b3f;
-  --carbs: #9c7424;
-  --fat: #56677f;
+  --paper: #fff9ec;
+  --surface: #ffffff;
+  --ink: #29382c;
+  --ink-muted: #5a6857;
+  --line: #efe3c9;
+  --accent: #237a4a;
+  --accent-ink: #ffffff;
+  --accent-soft: #e1f2e2;
+  --protein: #d4503a;
+  --protein-soft: #ffe4dc;
+  --carbs: #b97d10;
+  --carbs-soft: #ffefc2;
+  --fat: #7a5fc4;
+  --fat-soft: #ece5fb;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --paper: #171614;
-    --surface: #201e1b;
-    --ink: #ede8df;
-    --ink-muted: #a39d92;
-    --line: #34312c;
-    --accent: #9cb894;
-    --accent-ink: #171614;
-    --protein: #d39274;
-    --carbs: #d6b06a;
-    --fat: #9eb0c9;
+    --paper: #1a201b;
+    --surface: #232a24;
+    --ink: #eef3ea;
+    --ink-muted: #a9b5a6;
+    --line: #35413a;
+    --accent: #86d6a0;
+    --accent-ink: #12301e;
+    --accent-soft: #244030;
+    --protein: #f39079;
+    --protein-soft: #43271f;
+    --carbs: #f4c45c;
+    --carbs-soft: #3d3118;
+    --fat: #bba6f2;
+    --fat-soft: #2e2846;
   }
 }
 
@@ -37,14 +46,18 @@
   --color-line: var(--line);
   --color-accent: var(--accent);
   --color-accent-ink: var(--accent-ink);
+  --color-accent-soft: var(--accent-soft);
   --color-protein: var(--protein);
+  --color-protein-soft: var(--protein-soft);
   --color-carbs: var(--carbs);
+  --color-carbs-soft: var(--carbs-soft);
   --color-fat: var(--fat);
+  --color-fat-soft: var(--fat-soft);
 
-  --font-sans: var(--font-ui), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-serif), ui-serif, Georgia, serif;
+  --font-sans: var(--font-ui), ui-rounded, system-ui, sans-serif;
+  --font-display: var(--font-rounded), ui-rounded, system-ui, sans-serif;
 
-  --radius-card: 0.625rem;
+  --radius-card: 1rem;
 }
 
 html {

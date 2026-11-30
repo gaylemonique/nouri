@@ -27,17 +27,17 @@ export function HomeView() {
       <ScreenHeader title="Today" kicker={<TodayLabel />} />
       <DiaryNotice />
       {failed ? (
-        <p role="alert" className="mb-4 rounded-lg border border-ink px-3 py-2 text-sm">
+        <p role="alert" className="mb-4 rounded-xl border border-ink px-3 py-2 text-sm">
           {failed === 1 ? "1 entry was" : `${failed} entries were`} not saved.{" "}
-          <Link href="/diary/" className="font-medium text-accent">
+          <Link href="/diary/" className="font-semibold text-accent">
             Open diary to retry
           </Link>
         </p>
       ) : null}
       {diary.isError && !diary.data ? (
-        <p role="alert" className="mb-4 rounded-lg border border-ink px-3 py-2 text-sm">
+        <p role="alert" className="mb-4 rounded-xl border border-ink px-3 py-2 text-sm">
           Couldn&apos;t load today&apos;s diary. Check your connection.{" "}
-          <button type="button" onClick={() => void diary.refetch()} className="font-medium text-accent">
+          <button type="button" onClick={() => void diary.refetch()} className="font-semibold text-accent">
             Try again
           </button>
         </p>
@@ -66,12 +66,12 @@ export function HomeView() {
               return (
                 <li key={meal.id} className="flex items-center gap-3 px-4 py-3">
                   <div className="min-w-0 flex-1">
-                    <p className="font-medium">{meal.label}</p>
+                    <p className="font-semibold">{meal.label}</p>
                     <p className="truncate text-sm text-ink-muted">
                       {mealEntries.length ? mealEntries.map((e) => e.foodName).join(" · ") : "Nothing logged"}
                     </p>
                   </div>
-                  {mealEntries.length ? <span className="text-sm font-semibold">{formatKcal(kcal)} kcal</span> : null}
+                  {mealEntries.length ? <span className="text-sm font-bold">{formatKcal(kcal)} kcal</span> : null}
                   <Link
                     href={`/discover/?meal=${meal.id}`}
                     aria-label={`Add food to ${meal.label.toLowerCase()}`}

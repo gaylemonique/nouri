@@ -44,7 +44,7 @@ export function DiaryView() {
         <button type="button" className={navButton} aria-label="Previous day" onClick={() => setOffset(offset - 1)}>
           <ChevronLeft aria-hidden size={20} />
         </button>
-        <p className="flex-1 text-center text-lg font-semibold" aria-live="polite">
+        <p className="flex-1 text-center text-lg font-bold" aria-live="polite">
           {day && today ? relativeDayLabel(day, today) : " "}
         </p>
         <button type="button" className={navButton} aria-label="Next day" disabled={offset >= 0} onClick={() => setOffset(offset + 1)}>
@@ -66,7 +66,7 @@ export function DiaryView() {
           { label: "fat", value: `${formatGrams(total.fat_g)} g` },
         ].map((s) => (
           <div key={s.label}>
-            <dd className="font-semibold">{s.value}</dd>
+            <dd className="font-bold">{s.value}</dd>
             <dt className="text-xs text-ink-muted">{s.label}</dt>
           </div>
         ))}
@@ -80,9 +80,9 @@ export function DiaryView() {
 
       {diary.isError && !diary.data ? (
         <div role="alert" className="mb-6 rounded-card border border-line px-4 py-5 text-center">
-          <p className="font-medium">Couldn&apos;t load this day</p>
+          <p className="font-semibold">Couldn&apos;t load this day</p>
           <p className="mt-1 text-sm text-ink-muted">Check your connection, then try again.</p>
-          <button type="button" onClick={() => void diary.refetch()} className="mt-2 h-11 px-4 text-sm font-medium text-accent">
+          <button type="button" onClick={() => void diary.refetch()} className="mt-2 h-11 px-4 text-sm font-semibold text-accent">
             Try again
           </button>
         </div>
@@ -96,7 +96,7 @@ export function DiaryView() {
           return (
             <section key={meal.id} aria-label={meal.label}>
               <div className="mb-1 flex items-baseline justify-between">
-                <h2 className="font-display text-xl">{meal.label}</h2>
+                <h2 className="font-display text-xl font-semibold">{meal.label}</h2>
                 {anyCounted ? <span className="text-sm text-ink-muted">{formatKcal(kcal)} kcal</span> : null}
               </div>
               <ul className="divide-y divide-line border-y border-line">
@@ -108,7 +108,7 @@ export function DiaryView() {
                 <li>
                   <Link
                     href={`/discover/?meal=${meal.id}${dateParam}`}
-                    className="flex min-h-12 items-center gap-2 text-sm font-medium text-accent"
+                    className="flex min-h-12 items-center gap-2 text-sm font-semibold text-accent"
                   >
                     <Plus aria-hidden size={18} />
                     {mealEntries.length ? "Add more" : `Add ${meal.label.toLowerCase()}`}

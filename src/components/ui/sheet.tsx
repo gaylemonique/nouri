@@ -35,11 +35,11 @@ export function Sheet({
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose(); // tap on the backdrop
       }}
-      className="sheet m-0 mt-auto mx-auto max-h-[88dvh] w-full max-w-md rounded-t-2xl bg-surface p-0 text-ink backdrop:bg-black/40"
+      className="sheet m-0 mt-auto mx-auto max-h-[88dvh] w-full max-w-md rounded-t-3xl bg-surface p-0 text-ink backdrop:bg-black/40"
     >
       <div className="flex max-h-[88dvh] flex-col">
         <div className="flex items-start justify-between gap-4 px-4 pt-4">
-          <h2 className="font-display text-2xl leading-tight">{title}</h2>
+          <h2 className="font-display text-2xl font-bold leading-tight">{title}</h2>
           <button
             type="button"
             onClick={onClose}

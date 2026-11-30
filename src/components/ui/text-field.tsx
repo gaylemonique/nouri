@@ -16,7 +16,7 @@ export function TextField({ label, hint, error, suffix, trailing, className = ""
   const describedBy = [hint ? `${id}-hint` : null, error ? `${id}-error` : null].filter(Boolean).join(" ") || undefined;
   return (
     <div className={className}>
-      <label htmlFor={id} className="text-sm font-medium">
+      <label htmlFor={id} className="text-sm font-semibold">
         {label}
       </label>
       {hint ? (
@@ -25,7 +25,7 @@ export function TextField({ label, hint, error, suffix, trailing, className = ""
         </p>
       ) : null}
       <div
-        className={`mt-1.5 flex h-12 items-center rounded-lg border bg-paper focus-within:border-ink ${
+        className={`mt-1.5 flex h-12 items-center rounded-xl border bg-paper focus-within:border-ink ${
           error ? "border-ink" : "border-line"
         }`}
       >
@@ -34,7 +34,7 @@ export function TextField({ label, hint, error, suffix, trailing, className = ""
           ref={ref}
           aria-invalid={error ? true : undefined}
           aria-describedby={describedBy}
-          className="h-full min-w-0 flex-1 rounded-lg bg-transparent px-3 text-base outline-none"
+          className="h-full min-w-0 flex-1 rounded-xl bg-transparent px-3 text-base outline-none"
           {...input}
         />
         {suffix ? <span className="pr-3 text-sm text-ink-muted">{suffix}</span> : null}

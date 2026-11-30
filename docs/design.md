@@ -6,38 +6,47 @@ The visual rules for Nouri and why each one was chosen. UI work happens in Curso
 
 People log meals several times a day, often one-handed, often while eating. Every screen should answer one question in a glance: how am I doing today, what did I eat, what is this food worth. Numbers are the content, so they get the clearest type and the most space. Decoration gets none.
 
+## Direction
+
+Friendly and a little playful, like a kitchen notebook, not a fitness dashboard. Colour comes from food (pandan, tomato, mango, ube) and stays in a few soft tints on a butter-cream page. White and grey alone felt cold and formal; more than these colours turns into noise.
+
 ## Colour
 
 | Token | Light | Dark | Why |
 | --- | --- | --- | --- |
-| `paper` | `#f6f3ec` | `#171614` | Warm off-white reads like a notebook page and is softer than pure white at breakfast and late at night. |
-| `surface` | `#fffdf8` | `#201e1b` | One step lighter than paper for the nav bar and, later, cards. |
-| `ink` | `#23211e` | `#ede8df` | Warm charcoal instead of black, matching the paper. |
-| `ink-muted` | `#67625a` | `#a39d92` | Secondary text. At least 5:1 contrast on paper in both themes. |
-| `line` | `#e2dccf` | `#34312c` | Hairline borders only. |
-| `accent` | `#4b6646` | `#9cb894` | Muted green. Used for the active tab now, and later for the one primary action per screen and progress toward a target. Nowhere else. |
-| `protein`, `carbs`, `fat` | terracotta, ochre, slate | lighter versions | One colour per macro so a bar or ring can be read without its label. Kept earthy so they sit with the paper instead of shouting. |
+| `paper` | `#fff9ec` | `#1a201b` | Butter cream. Warmer than white, so the app feels like a kitchen, not an office. Dark is a deep green-black, not grey. |
+| `surface` | `#ffffff` | `#232a24` | Cards and the nav bar sit one step off the page. |
+| `ink` | `#29382c` | `#eef3ea` | Dark green-charcoal instead of black, matching the green accent. |
+| `ink-muted` | `#5a6857` | `#a9b5a6` | Secondary text. At least 4.8:1 on paper, surface and every soft tint in both themes. |
+| `line` | `#efe3c9` | `#35413a` | Hairline borders only. |
+| `accent` | `#237a4a` | `#86d6a0` | Pandan green: the active tab, the one primary action per screen, progress toward a target, text links. |
+| `accent-soft` | `#e1f2e2` | `#244030` | The within-target calorie card, the selected chip, the active nav pill. |
+| `protein` / `protein-soft` | `#d4503a` / `#ffe4dc` | `#f39079` / `#43271f` | Tomato. |
+| `carbs` / `carbs-soft` | `#b97d10` / `#ffefc2` | `#f4c45c` / `#3d3118` | Mango. Its soft tint also backs the offline line. |
+| `fat` / `fat-soft` | `#7a5fc4` / `#ece5fb` | `#bba6f2` / `#2e2846` | Ube. |
+
+One colour per macro, so a bar can be read without its label. The strong macro colours are for marks (bars, dots) and pass 3:1 against every ground; text on a tint stays `ink` or `ink-muted`. Soft tints fill whole tiles or cards with no border.
 
 Theme follows the device setting (`prefers-color-scheme`). There is no in-app toggle yet.
 
 ## Type
 
-- **Instrument Sans** for everything people read and tap. Clear at small sizes, and it ships tabular figures, so `1111` and `8888` take the same width and nutrition columns line up. The body sets `font-variant-numeric: tabular-nums` globally.
-- **Newsreader** for screen titles only. A serif title gives the app a calm, editorial voice, so it doesn't look like a fitness dashboard. Never used for numbers or controls.
+- **Nunito** for everything people read and tap. Rounded terminals make it friendly without being childish, and its figures are tabular (the body sets `font-variant-numeric: tabular-nums`), so `1111` and `8888` take the same width and nutrition columns line up.
+- **Fredoka** at bold for screen titles and the hero numbers (kcal left on Home, kcal in the food sheet, the Progress summary figures). Round and soft, so the biggest things on screen feel warm. Never used for body text or controls.
 
 Both are bundled by `next/font` at build time, so the native app works offline.
 
 ## Shape and space
 
-- One radius for cards (`--radius-card`, 10 px). Controls get their own radius when they exist; no pill-shaped everything.
-- Borders, not shadows. Shadows are reserved for something that truly floats above the page (a sheet or dialog).
+- Radii: cards 16 px (`rounded-card`), controls 12 px (`rounded-xl`), chart bars 8 px, sheets 24 px at the top. Choice chips and the active nav pill are fully round; nothing else is.
+- Borders and tints, not shadows. A sheet or dialog is the only thing that floats.
 - 16 px side gutter, content column capped at 448 px, so a phone held in landscape or a tablet doesn't stretch lines across the screen.
 
 ## Navigation
 
 Five tabs fixed to the bottom: Home, Diary, Discover, Progress, Profile. Labels are always visible (icons alone are guesswork). Each tab is at least 56 px tall. The bar pads itself with `env(safe-area-inset-bottom)` so it clears the iPhone home indicator and Android gesture bar, and `viewport-fit=cover` lets the paper colour run behind the status bar.
 
-Icons are Lucide at 1.6 stroke, 2.1 when active. They are used only in the nav, where a picture helps people find a tab faster.
+Icons are Lucide at 1.6 stroke, 2.1 when active, and the active icon sits in a pandan pill. They are used only in the nav and on add buttons, where a picture helps people find things faster.
 
 ## Screens
 
@@ -61,7 +70,9 @@ Rules that came out of building them:
 - A queued entry shows "Saving…" online and "Waiting for connection" offline, and can still be edited or removed. An add the server refused says "Not saved" with Retry and Remove, and is left out of totals.
 - Offline, one quiet line at the top of every tab says so and how many changes are waiting. Nothing else changes colour or layout.
 - A macro without a target shows its grams and "no target" with an empty dashed track instead of a bar.
-- Lists are full-width rows, not cards. Cards are kept for the calorie summary and the sign-in panel, the two things that should stand apart.
+- Lists are full-width rows, not cards. Cards are kept for the calorie summary, the meals on Home, the day totals in Diary and the sign-in panel.
+- The calorie card is pandan-tinted while the day is within target and turns plain white once it is over, so the colour itself never says "good" when it isn't.
+- The food sheet's macro tiles take their macro's soft tint, with a short bar in the strong colour.
 
 ## Shared components
 

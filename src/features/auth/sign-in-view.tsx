@@ -40,7 +40,7 @@ export function SignInView() {
   return (
     <>
       <header className="pt-14 pb-8">
-        <h1 className="font-display text-[2.75rem] leading-none tracking-[-0.01em]">Nouri</h1>
+        <h1 className="font-display text-[2.75rem] font-bold leading-none">Nouri</h1>
         <p className="mt-3 text-ink-muted">A food diary that knows a cup of rice, a piece of pandesal and a bowl of sinigang.</p>
       </header>
 
@@ -79,7 +79,7 @@ export function SignInView() {
               type="button"
               onClick={() => setShowPassword((s) => !s)}
               aria-pressed={showPassword}
-              className="h-full px-3 text-sm font-medium text-accent"
+              className="h-full px-3 text-sm font-semibold text-accent"
             >
               {showPassword ? "Hide" : "Show"}
             </button>
@@ -88,7 +88,7 @@ export function SignInView() {
         />
 
         {formError ? (
-          <p role="alert" className="rounded-lg border border-ink px-3 py-2 text-sm">
+          <p role="alert" className="rounded-xl border border-ink px-3 py-2 text-sm">
             {formError}
           </p>
         ) : null}
@@ -96,7 +96,7 @@ export function SignInView() {
         <button
           type="submit"
           disabled={isSubmitting}
-          className="h-12 w-full rounded-lg bg-accent font-semibold text-accent-ink disabled:opacity-60"
+          className="h-12 w-full rounded-xl bg-accent font-bold text-accent-ink disabled:opacity-60"
         >
           {isSubmitting ? "One moment…" : mode === "sign-in" ? "Sign in" : "Create account"}
         </button>

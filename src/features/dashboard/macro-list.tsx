@@ -16,9 +16,9 @@ export function MacroList({ protein, carbs, fat }: { protein: Pair; carbs: Pair;
       {macros.map((m) => (
         <li key={m.label}>
           <div className="mb-1.5 flex items-baseline justify-between text-sm">
-            <span className="font-medium">{m.label}</span>
+            <span className="font-semibold">{m.label}</span>
             <span>
-              <span className="font-semibold">{formatGrams(m.eaten)}</span>
+              <span className="font-bold">{formatGrams(m.eaten)}</span>
               <span className="text-ink-muted">{m.target === null ? " g · no target" : ` / ${formatGrams(m.target)} g`}</span>
             </span>
           </div>

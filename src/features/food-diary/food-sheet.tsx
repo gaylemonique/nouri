@@ -107,18 +107,18 @@ function FoodSheetBody({
 
       <section aria-label="Nutrition for this amount">
         <p className="text-sm text-ink-muted">{formatGrams(consumed.grams)} g</p>
-        <p className="text-4xl font-semibold leading-none">
+        <p className="font-display text-4xl font-bold leading-none">
           {formatKcal(consumed.calories)} <span className="text-base font-normal text-ink-muted">kcal</span>
         </p>
         <dl className="mt-4 grid grid-cols-3 gap-2">
           {[
-            { label: "Protein", value: consumed.protein_g, bar: "bg-protein" },
-            { label: "Carbs", value: consumed.carbohydrates_g, bar: "bg-carbs" },
-            { label: "Fat", value: consumed.fat_g, bar: "bg-fat" },
+            { label: "Protein", value: consumed.protein_g, bar: "bg-protein", tile: "bg-protein-soft" },
+            { label: "Carbs", value: consumed.carbohydrates_g, bar: "bg-carbs", tile: "bg-carbs-soft" },
+            { label: "Fat", value: consumed.fat_g, bar: "bg-fat", tile: "bg-fat-soft" },
           ].map((m) => (
-            <div key={m.label} className="rounded-card border border-line px-3 py-2.5">
+            <div key={m.label} className={`rounded-card px-3 py-2.5 ${m.tile}`}>
               <dt className="text-xs text-ink-muted">{m.label}</dt>
-              <dd className="mt-0.5 text-lg font-semibold">{formatGrams(m.value)} g</dd>
+              <dd className="mt-0.5 text-lg font-bold">{formatGrams(m.value)} g</dd>
               <div aria-hidden className={`mt-2 h-1 w-6 rounded-full ${m.bar}`} />
             </div>
           ))}
@@ -138,7 +138,7 @@ function FoodSheetBody({
       </section>
 
       <section className="space-y-3">
-        <h3 className="text-sm font-semibold">Serving</h3>
+        <h3 className="text-sm font-bold">Serving</h3>
         <ChoiceGroup
           label="Serving"
           value={servingId}
@@ -159,7 +159,7 @@ function FoodSheetBody({
               value={customGrams}
               onChange={(e) => setCustomGrams(e.target.value)}
               aria-invalid={!gramsValid}
-              className="mt-1 block h-11 w-32 rounded-lg border border-line bg-paper px-3 text-lg"
+              className="mt-1 block h-11 w-32 rounded-xl border border-line bg-paper px-3 text-lg"
             />
             {!gramsValid ? <span className="mt-1 block text-sm text-ink">Enter between 1 and 5000 g.</span> : null}
           </label>
@@ -169,7 +169,7 @@ function FoodSheetBody({
       </section>
 
       <section className="space-y-3">
-        <h3 className="text-sm font-semibold">Meal</h3>
+        <h3 className="text-sm font-bold">Meal</h3>
         <ChoiceGroup label="Meal" value={meal} onChange={setMeal} options={MEALS.map((m) => ({ value: m.id, label: m.label }))} />
       </section>
 
@@ -178,7 +178,7 @@ function FoodSheetBody({
           type="button"
           disabled={!gramsValid}
           onClick={save}
-          className="h-12 w-full rounded-lg bg-accent font-semibold text-accent-ink disabled:opacity-50"
+          className="h-12 w-full rounded-xl bg-accent font-bold text-accent-ink disabled:opacity-50"
         >
           {start.mode === "add" ? `Add to ${mealLabel(meal)}` : "Save changes"}
         </button>

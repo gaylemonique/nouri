@@ -35,7 +35,7 @@ export function ProfileView() {
       <ScreenHeader title="Profile" />
 
       <section className="mb-7 rounded-card border border-line bg-surface p-4">
-        <p className="font-medium">{p?.display_name ?? "No name set"}</p>
+        <p className="font-semibold">{p?.display_name ?? "No name set"}</p>
         <p className="mt-0.5 text-sm text-ink-muted">{session!.user.email}</p>
       </section>
 
@@ -92,7 +92,7 @@ export function ProfileView() {
               {pending === 1 ? "1 change hasn't" : `${pending} changes haven't`} reached Nouri yet. Signing out now deletes{" "}
               {pending === 1 ? "it" : "them"} from this phone. Connect to the internet first to keep {pending === 1 ? "it" : "them"}.
             </p>
-            <button type="button" onClick={() => void signOut()} className="h-12 w-full rounded-lg border border-ink font-medium">
+            <button type="button" onClick={() => void signOut()} className="h-12 w-full rounded-xl border border-ink font-semibold">
               Sign out and delete {pending === 1 ? "it" : "them"}
             </button>
             <button type="button" onClick={() => setConfirmSignOut(false)} className="h-11 w-full text-sm text-ink-muted hover:text-ink">
@@ -103,7 +103,7 @@ export function ProfileView() {
           <button
             type="button"
             onClick={() => (pending > 0 ? setConfirmSignOut(true) : void signOut())}
-            className="h-12 w-full rounded-lg border border-line font-medium hover:border-ink-muted"
+            className="h-12 w-full rounded-xl border border-line font-semibold hover:border-ink-muted"
           >
             Sign out
           </button>
@@ -134,7 +134,7 @@ export function ProfileView() {
 
 function EditButton({ label, onClick }: { label: string; onClick: () => void }) {
   return (
-    <button type="button" onClick={onClick} aria-label={label} className="-my-3 px-2 py-3 text-sm font-medium text-accent">
+    <button type="button" onClick={onClick} aria-label={label} className="-my-3 px-2 py-3 text-sm font-semibold text-accent">
       Edit
     </button>
   );
@@ -148,7 +148,7 @@ function Row({ label, value }: { label: string; value: string | null }) {
   return (
     <div className="flex min-h-12 items-center justify-between">
       <dt>{label}</dt>
-      <dd className={value ? "font-semibold" : "text-ink-muted"}>{value ?? "Not set"}</dd>
+      <dd className={value ? "font-bold" : "text-ink-muted"}>{value ?? "Not set"}</dd>
     </div>
   );
 }
