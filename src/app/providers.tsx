@@ -10,7 +10,7 @@ const WEEK_MS = 7 * 24 * 60 * 60 * 1000;
 
 // What is kept on the device so the app opens with data while offline.
 // Catalog search results are left out: they are many and quickly stale.
-const PERSISTED = new Set(["profile", "goals", "diary", "recent-foods", "daily-totals", "foods"]);
+const PERSISTED = new Set(["profile", "goals", "diary", "recent-foods", "daily-totals", "foods", "favorites"]);
 const shouldPersist = (query: Query) =>
   query.state.status === "success" && PERSISTED.has(String(query.queryKey[0])) && query.queryKey[1] !== "search";
 

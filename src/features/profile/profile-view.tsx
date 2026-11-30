@@ -6,26 +6,11 @@ import { Sheet } from "@/components/ui/sheet";
 import { useSession } from "@/features/auth/use-session";
 import { useSignOut } from "@/features/auth/use-sign-out";
 import { usePendingCount } from "@/features/food-diary/sync-queue";
-import type { Profile } from "@/services/repositories/profile-repository";
 import { formatKcal } from "@/utils/format";
 import { DeleteAccount } from "./delete-account";
 import { GoalsForm } from "./goals-form";
+import { ACTIVITY_LEVELS, labelFor, TRACKING_OBJECTIVES } from "./profile-options";
 import { useGoals, useProfile, useSaveGoals } from "./use-profile";
-
-const ACTIVITY: Record<NonNullable<Profile["activity_level"]>, string> = {
-  sedentary: "Mostly sitting",
-  light: "Lightly active",
-  moderate: "Moderately active",
-  active: "Active",
-  very_active: "Very active",
-};
-
-const OBJECTIVE: Record<NonNullable<Profile["tracking_objective"]>, string> = {
-  lose_weight: "Lose weight",
-  maintain_weight: "Keep my weight",
-  gain_weight: "Gain weight",
-  track_only: "Just tracking",
-};
 
 const grams = (n: number | null | undefined) => (n === null || n === undefined ? null : `${n} g`);
 
@@ -77,8 +62,8 @@ export function ProfileView() {
           <Rows>
             <Row label="Height" value={p?.height_cm ? `${p.height_cm} cm` : null} />
             <Row label="Weight" value={p?.current_weight_kg ? `${p.current_weight_kg} kg` : null} />
-            <Row label="Activity" value={p?.activity_level ? (ACTIVITY[p.activity_level] ?? null) : null} />
-            <Row label="Goal" value={p?.tracking_objective ? (OBJECTIVE[p.tracking_objective] ?? null) : null} />
+            <Row label="Activity" value={labelFor(ACTIVITY_LEVELS, p?.activity_level)} />
+            <Row label="Goal" value={labelFor(TRACKING_OBJECTIVES, p?.tracking_objective)} />
           </Rows>
           {notice ? (
             <p role="status" className="mt-2 text-sm text-ink-muted">

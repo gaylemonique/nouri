@@ -84,4 +84,56 @@ begin
   assert not found, 'cannot update another profile';
 end $$;
 
+-- "About you" details, as updateProfileDetails sends them, and favorites as
+-- the favorites repository does.
+set local request.jwt.claims to '{"sub":"00000000-0000-4000-a000-0000000000c1","role":"authenticated"}';
+
+do $$
+declare
+  p public.profiles;
+  v_rice uuid := (select id from public.foods where source_ref = 'fdc:169757');
+begin
+  update public.profiles
+     set height_cm = 162.5, current_weight_kg = 58.2, date_of_birth = '1995-04-12',
+         activity_level = 'moderate', tracking_objective = 'maintain_weight', dietary_preference = 'pescatarian'
+   where id = '00000000-0000-4000-a000-0000000000c1'
+  returning * into p;
+  assert p.height_cm = 162.5 and p.activity_level = 'moderate' and p.dietary_preference = 'pescatarian', 'details saved';
+
+  -- Clearing a detail sets it back to null.
+  update public.profiles set height_cm = null where id = '00000000-0000-4000-a000-0000000000c1' returning * into p;
+  assert p.height_cm is null, 'detail cleared';
+
+  -- Out-of-range and unknown values are rejected by the check constraints.
+  begin
+    update public.profiles set height_cm = 300 where id = '00000000-0000-4000-a000-0000000000c1';
+    raise exception 'height 300 should fail';
+  exception when check_violation then null;
+  end;
+  begin
+    update public.profiles set activity_level = 'athlete' where id = '00000000-0000-4000-a000-0000000000c1';
+    raise exception 'unknown activity level should fail';
+  exception when check_violation then null;
+  end;
+
+  -- Columns outside the update grant stay off limits.
+  begin
+    update public.profiles set created_at = now() where id = '00000000-0000-4000-a000-0000000000c1';
+    raise exception 'created_at should not be updatable';
+  exception when insufficient_privilege then null;
+  end;
+
+  -- Favorites: save, save again (unique violation, which the repository
+  -- treats as "already saved"), remove.
+  insert into public.food_favorites (user_id, food_id) values ('00000000-0000-4000-a000-0000000000c1', v_rice);
+  begin
+    insert into public.food_favorites (user_id, food_id) values ('00000000-0000-4000-a000-0000000000c1', v_rice);
+    raise exception 'duplicate favorite should fail';
+  exception when unique_violation then null;
+  end;
+  assert (select count(*) from public.food_favorites) = 1, 'one favorite';
+  delete from public.food_favorites where user_id = '00000000-0000-4000-a000-0000000000c1' and food_id = v_rice;
+  assert (select count(*) from public.food_favorites) = 0, 'favorite removed';
+end $$;
+
 rollback;

@@ -6,6 +6,8 @@ import {
   fetchGoals,
   fetchProfile,
   saveGoals,
+  updateProfileDetails,
+  type ProfileDetailsUpdate,
   type GoalsInput,
   type NutritionGoals,
   type Profile,
@@ -68,6 +70,28 @@ export function useCompleteOnboarding(userId: string) {
     onSuccess: ({ savedGoals, profile }) => {
       queryClient.setQueryData<NutritionGoals>(profileKeys.goals(userId), savedGoals);
       queryClient.setQueryData<Profile>(profileKeys.profile(userId), profile);
+    },
+  });
+}
+
+// Optimistic: the new details show at once and roll back if the save fails.
+// Check mutation.isError to tell the user the change was undone.
+export function useUpdateProfile(userId: string) {
+  const queryClient = useQueryClient();
+  const key = profileKeys.profile(userId);
+  return useMutation({
+    mutationFn: (details: ProfileDetailsUpdate) => updateProfileDetails(userId, details),
+    onMutate: async (details) => {
+      await queryClient.cancelQueries({ queryKey: key });
+      const previous = queryClient.getQueryData<Profile | null>(key);
+      queryClient.setQueryData<Profile | null>(key, (old) => (old ? { ...old, ...details } : old));
+      return { previous };
+    },
+    onError: (_error, _details, context) => {
+      queryClient.setQueryData(key, context?.previous ?? null);
+    },
+    onSuccess: (saved) => {
+      queryClient.setQueryData<Profile>(key, saved);
     },
   });
 }

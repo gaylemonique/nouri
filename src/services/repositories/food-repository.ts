@@ -17,10 +17,10 @@ export type CatalogFood = {
 };
 
 export type ServingRow = Pick<Tables<"food_servings">, "id" | "serving_name" | "weight_grams" | "is_default" | "sort_order">;
-type FoodRow = Tables<"foods"> & { food_servings: ServingRow[] };
+export type FoodRow = Tables<"foods"> & { food_servings: ServingRow[] };
 
 // search_foods and recent_foods return foods rows, so servings embed the same way.
-const FOOD_SELECT = "*, food_servings(id, serving_name, weight_grams, is_default, sort_order)";
+export const FOOD_SELECT = "*, food_servings(id, serving_name, weight_grams, is_default, sort_order)";
 
 export function toServings(rows: ServingRow[]): Serving[] {
   return [...rows]
@@ -34,7 +34,7 @@ export function sourceLabel(verification: string, sourceName: string): string {
   return sourceName;
 }
 
-function toCatalogFood(row: FoodRow): CatalogFood {
+export function toCatalogFood(row: FoodRow): CatalogFood {
   return {
     id: row.id,
     name: row.name,

@@ -42,3 +42,18 @@ export async function completeOnboarding(userId: string, displayName: string | n
   if (error) throw error;
   return data;
 }
+
+// The optional "About you" details plus the display name. Only these columns
+// have an update grant for the client role.
+export type ProfileDetailsUpdate = Partial<
+  Pick<
+    Profile,
+    "display_name" | "height_cm" | "current_weight_kg" | "date_of_birth" | "activity_level" | "tracking_objective" | "dietary_preference"
+  >
+>;
+
+export async function updateProfileDetails(userId: string, details: ProfileDetailsUpdate): Promise<Profile> {
+  const { data, error } = await getSupabase().from("profiles").update(details).eq("id", userId).select().single();
+  if (error) throw error;
+  return data;
+}
