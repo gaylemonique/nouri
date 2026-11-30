@@ -1,6 +1,6 @@
 # Design
 
-The visual rules for Nouri and why each one was chosen. Tokens live in `src/app/globals.css`; change them there, not in components.
+The visual rules for Nouri and why each one was chosen. UI work happens in Cursor, which reads the short version in `.cursor/rules/design-system.mdc`; ownership and open work are in `docs/handoff-ui.md`. Tokens live in `src/app/globals.css`; change them there, not in components.
 
 ## What the app is for
 
@@ -65,7 +65,7 @@ Rules that came out of building them:
 
 ## Shared components
 
-`components/ui`: `ProgressBar` (aria progressbar, ink past 100%), `Sheet` (native `<dialog>`, so focus trapping and Escape need no library), `Stepper` (half-serving steps, 44 px buttons), `ChoiceGroup` (radio semantics, wraps instead of scrolling sideways). `components/shared/screen.tsx`: `ScreenHeader`, `SectionTitle`, `SampleDataNote`.
+`components/ui`: `ProgressBar` (aria progressbar, ink past 100%), `Sheet` (native `<dialog>`, so focus trapping and Escape need no library), `Stepper` (half-serving steps, 44 px buttons), `ChoiceGroup` (radio semantics, wraps instead of scrolling sideways), `TextField` (label, hint, error and suffix wired for screen readers; takes react-hook-form's `register`). `components/shared/screen.tsx`: `ScreenHeader`, `SectionTitle`. Diary rows and their states: `EntryRow`; offline and failure lines: `SyncStatus`, `DiaryNotice` (all in `features/food-diary`).
 
 ## Real data only
 

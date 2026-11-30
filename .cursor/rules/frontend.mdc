@@ -1,0 +1,40 @@
+---
+description: Nouri frontend boundaries. Apply to any change under src/.
+globs: src/**/*.ts,src/**/*.tsx
+alwaysApply: false
+---
+
+# Nouri frontend rules
+
+`AGENTS.md` is the full rulebook for this repo and wins over this file. These are the rules UI work most often breaks.
+
+## The app is a static bundle
+
+- Next.js App Router with `output: "export"`, shipped inside Capacitor. No API routes, Server Actions, middleware, `cookies()`, `headers()` or server rendering of user data.
+- Pages that read `useSearchParams` are wrapped in `<Suspense>` (see `src/app/(main)/discover/page.tsx`).
+- Dates come from the device at runtime (`useToday`, `toLogDate` in `src/utils/format.ts`), never from build time or UTC. `log_date` is the user's local calendar day.
+
+## Layers
+
+```text
+screen / component  ->  feature hook  ->  repository (src/services/repositories)  ->  Supabase
+```
+
+- Components never import `getSupabase` or a repository. They call a feature hook.
+- Nutrition maths and goal rules live in `src/domain` (pure, tested). Use `calculateConsumed`, `dayStatus`, `macroGramsFromCalories`; don't re-derive them in a component.
+- Diary writes (add, edit, remove) go through `useAddFood`, `useUpdateEntry`, `useDeleteEntry` in `src/features/food-diary/use-diary.ts`, which feed the persisted `syncQueue`. Never call `log_food_item` or friends from UI code, and never put queued changes in the query cache by hand.
+- Read a diary day with `useDiaryDay`: saved entries with queued changes applied, each with `status` `saved` / `pending` / `failed`. Totals come from `dayTotals`, which leaves refused adds out.
+- Sign-out goes through `useSignOut`, account deletion through `useDeleteAccount`. Both clear the device cache and queue.
+- Screen gating (`AuthGate`) only picks a screen. Security lives in RLS; don't add client-side "permission" checks as if they protect anything.
+
+## Forms and input
+
+React Hook Form + Zod with `TextField` (see `goals-form.tsx`, `sign-in-view.tsx`). Validate at the form with the same limits as the database check constraints. Map server errors to plain sentences (`auth-errors.ts`, `save-error.ts`); never show raw error text.
+
+## Don't change from UI work
+
+`supabase/migrations/**`, `src/types/database.types.ts` (generated), `src/services/repositories/**`, `sync-queue.ts`, `queue-model.ts`, `src/infrastructure/**`, `catalog/**`. If a screen needs new data or a new write, describe what it needs in the PR or handoff and leave the data layer to whoever owns backend work.
+
+## Checks
+
+`npm run lint`, `npm run typecheck`, `npm test`, `npm run build` (must produce `out/`), then a browser check at 375 px in light and dark. Commits: `type(scope): summary`; the body says what changed, why and how it was checked.

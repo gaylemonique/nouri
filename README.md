@@ -146,6 +146,8 @@ tests/unit/          Vitest tests
 android/             Capacitor Android project
 docs/design.md       colours, type, spacing and the reasons for them
 docs/release.md      Google Play: signing, build, forms, what still blocks a release
+docs/handoff-ui.md   who owns UI vs backend work, open UI tasks, requests for the data layer
+.cursor/rules/       design-system and frontend rules for UI work in Cursor
 catalog/
   recipes.json       Filipino dish recipes behind the estimated values
   usda-ingredients.json  USDA values for every recipe ingredient

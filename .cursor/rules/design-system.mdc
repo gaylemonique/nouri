@@ -1,0 +1,72 @@
+---
+description: Nouri design system. Apply to any visual, layout, copy or component change.
+globs: src/app/**/*.tsx,src/app/globals.css,src/components/**/*.tsx,src/features/**/*.tsx
+alwaysApply: false
+---
+
+# Nouri design system
+
+The full rules and the reason for each are in `docs/design.md`. Read it before a visual change and update it in the same commit when a rule changes. This file is the short version.
+
+## Tokens
+
+All colour comes from the tokens in `src/app/globals.css`, exposed to Tailwind as `paper`, `surface`, `ink`, `ink-muted`, `line`, `accent`, `accent-ink`, `protein`, `carbs`, `fat`. Light and dark values switch on `prefers-color-scheme`.
+
+- Never write a hex value, a Tailwind palette colour (`gray-500`, `green-600`) or an opacity hack in a component. Need a new colour? Add a token to both themes, give it a reason in `docs/design.md`, and check its contrast in both themes.
+- `accent` is the one muted green: the active tab, the one primary action on a screen, progress toward a target, text links. Nowhere else.
+- Over target is never accent. Past 100% a bar fills in `ink` and the copy says "over target" in words.
+- `protein` / `carbs` / `fat` mark those macros only, so a bar can be read without its label.
+
+## Type
+
+- `font-sans` (Instrument Sans) for everything read or tapped. Numbers rely on the global `tabular-nums`.
+- `font-display` (Newsreader) for screen titles and meal headings only. Never for numbers or controls.
+- The number a screen exists for is the largest thing on it (kcal left on Home, kcal in the food sheet).
+
+## Shape, space, layout
+
+- `rounded-card` (10 px) for the few cards. Controls use `rounded-lg`. No pill shapes except round icon buttons.
+- Borders (`border-line`), not shadows. Only a sheet or dialog floats.
+- Mobile first: 16 px gutter (`px-4`), content capped at `max-w-md`, bottom navigation with safe-area padding.
+- Lists are full-width divided rows (`divide-y divide-line border-y border-line`), not cards. Cards are kept for the calorie summary and panels that must stand apart.
+- Tap targets at least 44 px (`h-11`, `size-11`; primary buttons `h-12`).
+
+## Components to reuse before writing new ones
+
+| Need | Use |
+| --- | --- |
+| Screen title, kicker, action | `ScreenHeader` (`src/components/shared/screen.tsx`) |
+| Section label with an aside | `SectionTitle` |
+| Bottom sheet / dialog | `Sheet` (native `<dialog>`: focus trap and Escape for free) |
+| One choice from a few | `ChoiceGroup` (radio semantics, wraps) |
+| Amount in half steps | `Stepper` |
+| Labelled input with hint, error, suffix | `TextField` (works with react-hook-form `register`) |
+| Progress toward a target | `ProgressBar` (ink past 100%) |
+| Diary row with saving / waiting / not-saved states | `EntryRow` (`src/features/food-diary/entry-row.tsx`) |
+| Offline line, failure notice | `SyncStatus`, `DiaryNotice` |
+
+Icons: Lucide, only where a picture helps (the nav, add buttons, chevrons). Never as decoration or feature bullets.
+
+## States every screen must handle
+
+- Loading shows nothing or an sr-only "Loading", never placeholder numbers.
+- Errors say what happened in plain words, with a Try again button.
+- Empty states say why they are empty and what to do next.
+- Offline: data from the device cache, the one `SyncStatus` line, queued entries marked "Saving…" / "Waiting for connection", and a plain message where something needs a connection.
+- Missing nutrient values say "No data for this food", never 0. Estimated foods say "Estimated" wherever their numbers appear.
+
+## Copy
+
+Short, specific, second person, sentence case. Say what happened and what to do. No filler, no hype, no exclamation marks, no emoji, no em dashes. Never invent numbers, claims or testimonials. Nouri gives estimates, not medical advice.
+
+## Motion
+
+150 ms colour transitions, 300 ms bar width changes, the sheet rises 24 px over 200 ms. Respect `prefers-reduced-motion`. Nothing loops or bounces.
+
+## Accessibility
+
+Real elements (`button`, `a`, `label`, `dialog`). Every input has a label; errors use `aria-invalid` and `aria-describedby`. Charts get an sr-only table. Status changes use `role="status"`, failures `role="alert"`. Visible focus comes from the global `:focus-visible` rule; don't remove it.
+
+## Before calling a UI change done
+
+Check it in a browser at 375 px wide, in light and dark mode, and run `npm run lint`, `npm run typecheck`, `npm test`, `npm run build`.
