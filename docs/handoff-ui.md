@@ -45,18 +45,19 @@ Ready now:
 1. **Offline search fallback.** Offline, Discover search shows "Search needs a connection". It could instead search the foods already cached on the device (recent foods and the Filipino dishes list) by name.
 2. **Macro split rounding.** "Where today's calories came from" on Progress rounds each share on its own, so the three can add up to 99 or 101%. Use largest-remainder rounding, or show one decimal place.
 3. **Stepper from 2.** The quantity stepper moves in half steps, so going down from 2 lands on 1.5. Decide whether whole-piece servings (pandesal, eggs) should step by 1.
-4. **docs/design.md upkeep.** Keep the screens table and shared-components list current as screens change.
+4. **Discover filters for the new categories.** The catalog now has vegetables, drinks (`beverages`), condiments and oils (`condiments_and_sauces`) and snacks. Search finds them, but the type chips in `discover-view.tsx` only cover Filipino dishes, rice, meat/fish/eggs and fruit. Rice now also holds breads and noodles; consider renaming that chip.
+5. **docs/design.md upkeep.** Keep the screens table and shared-components list current as screens change.
 
 Data layer ready, UI to build:
 
-5. **"About you" editor on Profile.** The rows show real values, but Edit only says "not built yet". Build the form on `profileDetailsSchema` and save with `useUpdateProfile`; show a message when `isError` (the change is rolled back).
-6. **Favorites.** A star in the food sheet (`useIsFavorite`, `useToggleFavorite`) and a Favorites section in Discover (`useFavorites`). Offline, say a connection is needed instead of letting the star flip back silently.
+6. **"About you" editor on Profile.** The rows show real values, but Edit only says "not built yet". Build the form on `profileDetailsSchema` and save with `useUpdateProfile`; show a message when `isError` (the change is rolled back).
+7. **Favorites.** A star in the food sheet (`useIsFavorite`, `useToggleFavorite`) and a Favorites section in Discover (`useFavorites`). Offline, say a connection is needed instead of letting the star flip back silently.
 
 Blocked:
 
-7. **App icon and splash.** Waiting for a designer. When the source art arrives, generate the Android sizes with `@capacitor/assets` and replace the Capacitor defaults in `android/app/src/main/res/`.
-8. **Password reset and "check your email" screens.** Waiting for an email (SMTP) sender; see README, Sign-in.
-9. **Store screenshots.** Take them from a release build on a phone with a real account (see `docs/release.md`).
+8. **App icon and splash.** Waiting for a designer. When the source art arrives, generate the Android sizes with `@capacitor/assets` and replace the Capacitor defaults in `android/app/src/main/res/`.
+9. **Password reset and "check your email" screens.** Waiting for an email (SMTP) sender; see README, Sign-in.
+10. **Store screenshots.** Take them from a release build on a phone with a real account (see `docs/release.md`).
 
 ## Requests for the data layer
 

@@ -7,7 +7,7 @@ A mobile food diary for Android and iOS. You log what you eat, Nouri works out c
 | Phase | Scope | State |
 | --- | --- | --- |
 | 02 | Supabase schema, RLS, food logging functions, reference seed | Done, live on Supabase |
-| 04 (backend) | Filipino catalog: 24 dishes as recipe estimates, search, recents, favorites | Done, live on Supabase |
+| 04 (backend) | Catalog: 87 USDA plain foods and 39 Filipino dishes as recipe estimates (126 foods, 182 servings, 244 search aliases), search, recents, favorites | Done, live on Supabase |
 | 00 | Next.js static export, Capacitor with Android, Tailwind, env validation, Supabase client | Done |
 | 01 | All five screens and the food sheet designed and interactive, on labelled sample data (see `docs/design.md`) | Done |
 | 03 | Email and password sign-in, onboarding (name and daily targets), Profile reads and edits real targets | Done, see [Sign-in](#sign-in) for what waits on an email sender |
@@ -35,7 +35,7 @@ npm run dev                    # http://localhost:3000
 | `npm run lint` | ESLint with the Next.js rules |
 | `npm run typecheck` | `tsc --noEmit`, strict mode |
 | `npm test` | Vitest unit tests (`tests/unit`) |
-| `npm run test:catalog` | Tests for the recipe calculator |
+| `npm run test:catalog` | Tests for the recipe calculator and the plain-food generator |
 | `npm run cap:sync` | Build, then copy `out/` into the native projects |
 
 To run on Android: `npm run cap:sync`, then `npx cap open android` and run from Android Studio (needs Android Studio with JDK 21). iOS needs a Mac with Xcode; the `ios/` project has not been added yet. Release builds for Google Play: [`docs/release.md`](docs/release.md).
@@ -149,9 +149,11 @@ docs/release.md      Google Play: signing, build, forms, what still blocks a rel
 docs/handoff-ui.md   who owns UI vs backend work, open UI tasks, requests for the data layer
 .cursor/rules/       design-system and frontend rules for UI work in Cursor
 catalog/
+  plain-foods.json   USDA plain foods to include, with Tagalog aliases and servings
+  usda-plain-foods.json  their USDA values and published portions
   recipes.json       Filipino dish recipes behind the estimated values
   usda-ingredients.json  USDA values for every recipe ingredient
-  *.mjs              extractor, calculator (writes migrations) and its tests
+  *.mjs              extractors, generators (write migrations) and their tests
 supabase/
   config.toml
   migrations/        schema, RLS, functions, catalog data
@@ -195,8 +197,8 @@ Write each schema change as a new file in `supabase/migrations/`. Do not edit a 
 
 ## Food data sources
 
-- **Plain foods** (rice, egg, fish, fruit): USDA FoodData Central, SR Legacy, public domain. Marked `verified`, with the FDC id in `source_ref`.
-- **Filipino dishes** (sinigang, adobo, kare-kare, pancit, lumpia, silog plates, pandesal and more): calculated from written recipes using USDA ingredient values. Marked `estimated`, with `source_ref = recipe:<id>`. The method, the substitutions for ingredients USDA lacks (kangkong, oxtail, saba) and the regeneration steps are in [`catalog/README.md`](catalog/README.md).
+- **Plain foods** (87: rice, bread, noodles, root crops, vegetables, meat, canned fish and meat, eggs, milk, fruit, drinks, oils and condiments): USDA FoodData Central, SR Legacy, public domain, values and serving weights as published. Marked `verified`, with the FDC id in `source_ref`.
+- **Filipino dishes** (39: sinigang, adobo, kare-kare, pancit, lumpia, silog plates, pinakbet, laing, sopas, inasal, banana cue, pandesal and more): calculated from written recipes using USDA ingredient values. Marked `estimated`, with `source_ref = recipe:<id>`. The method, the substitutions for ingredients USDA lacks (kangkong, oxtail, saba, bagoong, calamansi) and the regeneration steps are in [`catalog/README.md`](catalog/README.md).
 
 Not used yet:
 
