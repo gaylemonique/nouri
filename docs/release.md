@@ -18,6 +18,7 @@ What it takes to put Nouri on Google Play, what is already done in the repo, and
 | Email sender (SMTP) | **Blocked:** without it there is no password reset and no email confirmation (see README, Sign-in) |
 | Release build and device test | **Not done:** this machine has no Android SDK. First build and a test on a real phone are still to do |
 | Play developer account | **Needs the account owner:** registration has a fee |
+| Database stays awake | **Blocked:** free Supabase projects pause after 7 days without activity (`nouri` paused on its own in November 2026), which would take the published app offline. Needs a paid plan, or a decision to accept the risk during testing |
 
 ## One-time setup
 

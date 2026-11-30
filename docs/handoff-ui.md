@@ -47,10 +47,10 @@ Ready now:
 3. **Stepper from 2.** The quantity stepper moves in half steps, so going down from 2 lands on 1.5. Decide whether whole-piece servings (pandesal, eggs) should step by 1.
 4. **docs/design.md upkeep.** Keep the screens table and shared-components list current as screens change.
 
-Needs the data layer first (see requests):
+Data layer ready, UI to build:
 
-5. **"About you" editor on Profile.** The rows show real values, but Edit only says "not built yet". The columns exist (height, weight, date of birth, activity, goal, dietary preference) with check constraints, and the client may update them.
-6. **Favorites.** `food_favorites` exists with RLS (read, add and remove own), but no repository, hook or UI uses it yet. A star in the food sheet and a Favorites section in Discover would use it.
+5. **"About you" editor on Profile.** The rows show real values, but Edit only says "not built yet". Build the form on `profileDetailsSchema` and save with `useUpdateProfile`; show a message when `isError` (the change is rolled back).
+6. **Favorites.** A star in the food sheet (`useIsFavorite`, `useToggleFavorite`) and a Favorites section in Discover (`useFavorites`). Offline, say a connection is needed instead of letting the star flip back silently.
 
 Blocked:
 
@@ -64,8 +64,8 @@ Add a line here when a screen needs something new. The backend side picks it up.
 
 | Request | For | Status |
 | --- | --- | --- |
-| `updateProfileDetails` repository call and `useUpdateProfile` hook (optimistic, rollback on error) | About you editor | Open |
-| Favorites: repository calls, `useFavorites` / `useToggleFavorite` hooks | Favorites | Open |
+| `updateProfileDetails` repository call and `useUpdateProfile` hook (optimistic, rollback on error) | About you editor | Done: `useUpdateProfile(userId).mutate({...})` in `src/features/profile/use-profile.ts`; option lists, labels and a Zod schema matching the database limits in `profile-options.ts` |
+| Favorites: repository calls, `useFavorites` / `useToggleFavorite` hooks | Favorites | Done: `useFavorites()`, `useIsFavorite(foodId)`, `useToggleFavorite().mutate({ food, save })` in `src/features/food-search/use-favorites.ts`; cached offline, but a toggle needs a connection (undone otherwise) |
 
 ## Things that look odd but are on purpose
 
