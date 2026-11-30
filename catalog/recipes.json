@@ -499,6 +499,310 @@
       "assumptions": "About 12% moisture loss in baking. 24 rolls.",
       "servings": 12,
       "pieces": 24
+    },
+    {
+      "id": "pinakbet",
+      "version": 1,
+      "name": "Pinakbet",
+      "description": "Ilocano mixed vegetables with pork, stewed in their own juices.",
+      "aliases": ["pinakbet", "pakbet", "pinakbet na gulay"],
+      "ingredients": [
+        { "fdc": 167812, "g": 250, "note": "pork belly" },
+        { "fdc": 168448, "g": 300, "note": "kalabasa (squash); USDA pumpkin used" },
+        { "fdc": 168393, "g": 200, "note": "ampalaya" },
+        { "fdc": 169222, "g": 200, "note": "sitaw" },
+        { "fdc": 169228, "g": 250, "note": "talong" },
+        { "fdc": 169260, "g": 150, "note": "okra" },
+        { "fdc": 170457, "g": 150, "note": "tomato" },
+        { "fdc": 170000, "g": 80, "note": "onion" },
+        { "fdc": 169230, "g": 15, "note": "garlic" },
+        { "fdc": 174531, "g": 30, "note": "bagoong alamang; USDA has no shrimp paste, so fish sauce stands in for its salt" },
+        { "fdc": 171411, "g": 15, "note": "cooking oil" },
+        { "fdc": 173647, "g": 250, "note": "water" }
+      ],
+      "yield_g": 1500,
+      "assumptions": "Vegetables and pork lose about 20% of their weight as water while stewing; the rendered pork fat stays in the dish. Bagoong replaced by the same weight of fish sauce.",
+      "servings": 5
+    },
+    {
+      "id": "tortang-talong",
+      "version": 1,
+      "name": "Tortang talong",
+      "description": "Grilled eggplant dipped in beaten egg and pan-fried.",
+      "aliases": ["tortang talong", "eggplant omelette", "torta"],
+      "ingredients": [
+        { "fdc": 169228, "g": 480, "note": "4 talong, flesh after grilling and peeling, weighed raw" },
+        { "fdc": 171287, "g": 200, "note": "4 eggs" },
+        { "fdc": 173468, "g": 3, "note": "salt" },
+        { "fdc": 171411, "g": 30, "note": "oil absorbed while pan-frying" }
+      ],
+      "yield_g": 540,
+      "assumptions": "Grilling and frying drive off about 25% of the eggplant's weight as water.",
+      "servings": 4,
+      "serving_name": "1 torta"
+    },
+    {
+      "id": "bistek-tagalog",
+      "version": 1,
+      "name": "Bistek Tagalog",
+      "description": "Thin beef slices braised in soy sauce and calamansi with onion rings.",
+      "aliases": ["bistek", "bistek tagalog", "beefsteak"],
+      "ingredients": [
+        { "fdc": 169519, "g": 500, "note": "beef round, thinly sliced" },
+        { "fdc": 174277, "g": 60, "note": "soy sauce" },
+        { "fdc": 168156, "g": 30, "note": "calamansi juice; USDA has no calamansi, lime juice used" },
+        { "fdc": 170000, "g": 200, "note": "onion rings" },
+        { "fdc": 169230, "g": 10, "note": "garlic" },
+        { "fdc": 170931, "g": 2, "note": "black pepper" },
+        { "fdc": 171411, "g": 30, "note": "cooking oil" },
+        { "fdc": 173647, "g": 120, "note": "water" }
+      ],
+      "yield_g": 700,
+      "assumptions": "Beef loses about 30% of its weight while cooking and the sauce reduces by half.",
+      "servings": 4
+    },
+    {
+      "id": "paksiw-na-bangus",
+      "version": 1,
+      "name": "Paksiw na bangus",
+      "description": "Milkfish simmered in vinegar with ginger, eggplant and ampalaya.",
+      "aliases": ["paksiw na bangus", "paksiw", "bangus paksiw"],
+      "ingredients": [
+        { "fdc": 173675, "g": 800, "note": "bangus, edible portion" },
+        { "fdc": 172237, "g": 120, "note": "vinegar" },
+        { "fdc": 173647, "g": 240, "note": "water" },
+        { "fdc": 169228, "g": 200, "note": "talong" },
+        { "fdc": 168393, "g": 150, "note": "ampalaya" },
+        { "fdc": 169231, "g": 20, "note": "ginger" },
+        { "fdc": 169230, "g": 15, "note": "garlic" },
+        { "fdc": 170000, "g": 60, "note": "onion" },
+        { "fdc": 173468, "g": 6, "note": "salt" },
+        { "fdc": 171411, "g": 10, "note": "cooking oil" }
+      ],
+      "yield_g": 1450,
+      "assumptions": "About 150 g of liquid evaporates. A serving includes some sauce.",
+      "servings": 4
+    },
+    {
+      "id": "daing-na-bangus",
+      "version": 1,
+      "name": "Daing na bangus",
+      "description": "Butterflied milkfish marinated in vinegar and garlic, then fried.",
+      "aliases": ["daing na bangus", "daing", "fried bangus"],
+      "ingredients": [
+        { "fdc": 173675, "g": 500, "note": "bangus, butterflied, edible portion" },
+        { "fdc": 172237, "g": 20, "note": "vinegar the fish takes up; the rest of the marinade is discarded" },
+        { "fdc": 169230, "g": 15, "note": "garlic" },
+        { "fdc": 173468, "g": 8, "note": "salt" },
+        { "fdc": 170931, "g": 1, "note": "black pepper" },
+        { "fdc": 171411, "g": 40, "note": "oil absorbed while frying" }
+      ],
+      "yield_g": 440,
+      "assumptions": "Frying drives off about 25% of the fish's weight as water.",
+      "servings": 2
+    },
+    {
+      "id": "ginataang-kalabasa-at-sitaw",
+      "version": 1,
+      "name": "Ginataang kalabasa at sitaw",
+      "description": "Squash and long beans simmered in coconut milk with shrimp.",
+      "aliases": ["ginataang kalabasa", "ginataang gulay", "ginataang kalabasa at sitaw", "ginataang sitaw"],
+      "ingredients": [
+        { "fdc": 168448, "g": 500, "note": "kalabasa; USDA pumpkin used" },
+        { "fdc": 169222, "g": 250, "note": "sitaw" },
+        { "fdc": 170173, "g": 400, "note": "coconut milk" },
+        { "fdc": 175179, "g": 200, "note": "shrimp, peeled" },
+        { "fdc": 170000, "g": 80, "note": "onion" },
+        { "fdc": 169230, "g": 15, "note": "garlic" },
+        { "fdc": 174531, "g": 20, "note": "fish sauce" },
+        { "fdc": 171411, "g": 10, "note": "cooking oil" }
+      ],
+      "yield_g": 1300,
+      "assumptions": "The coconut milk reduces by about a third.",
+      "servings": 5,
+      "cup_g": 237
+    },
+    {
+      "id": "laing",
+      "version": 1,
+      "name": "Laing",
+      "description": "Taro leaves cooked down in coconut milk with pork, chili and ginger.",
+      "aliases": ["laing", "ginataang gabi", "laing na gabi"],
+      "ingredients": [
+        { "fdc": 168487, "g": 500, "note": "gabi leaves; about 100 g dried leaves, weighed as fresh" },
+        { "fdc": 170173, "g": 800, "note": "coconut milk" },
+        { "fdc": 167812, "g": 200, "note": "pork belly" },
+        { "fdc": 170106, "g": 20, "note": "red chili" },
+        { "fdc": 169231, "g": 20, "note": "ginger" },
+        { "fdc": 169230, "g": 20, "note": "garlic" },
+        { "fdc": 170000, "g": 80, "note": "onion" },
+        { "fdc": 174531, "g": 20, "note": "bagoong; fish sauce stands in for its salt" }
+      ],
+      "yield_g": 1000,
+      "assumptions": "Cooked until the coconut milk is nearly dry, about 40% of the raw weight lost as water.",
+      "servings": 6
+    },
+    {
+      "id": "nilagang-baboy",
+      "version": 1,
+      "name": "Nilagang baboy",
+      "description": "Boiled pork soup with potato, cabbage, pechay and corn.",
+      "aliases": ["nilaga", "nilagang baboy", "pork nilaga"],
+      "ingredients": [
+        { "fdc": 167843, "g": 800, "note": "pork shoulder, edible portion" },
+        { "fdc": 170026, "g": 400, "note": "potato" },
+        { "fdc": 169975, "g": 300, "note": "cabbage" },
+        { "fdc": 170390, "g": 200, "note": "pechay" },
+        { "fdc": 169998, "g": 300, "note": "corn kernels from 2 ears" },
+        { "fdc": 170000, "g": 100, "note": "onion" },
+        { "fdc": 174531, "g": 30, "note": "fish sauce" },
+        { "fdc": 170931, "g": 2, "note": "peppercorns" },
+        { "fdc": 173647, "g": 2000, "note": "water" }
+      ],
+      "yield_g": 3400,
+      "assumptions": "About 700 g of water evaporates over a long simmer. A serving includes broth.",
+      "servings": 6,
+      "cup_g": 237
+    },
+    {
+      "id": "sopas",
+      "version": 1,
+      "name": "Sopas",
+      "description": "Creamy chicken macaroni soup with evaporated milk and hotdog.",
+      "aliases": ["sopas", "chicken sopas", "macaroni soup"],
+      "ingredients": [
+        { "fdc": 169736, "g": 200, "note": "elbow macaroni, dry" },
+        { "fdc": 171447, "g": 300, "note": "chicken with skin, edible portion" },
+        { "fdc": 171276, "g": 370, "note": "1 can evaporated milk" },
+        { "fdc": 172968, "g": 150, "note": "hotdog" },
+        { "fdc": 170393, "g": 100, "note": "carrots" },
+        { "fdc": 169975, "g": 150, "note": "cabbage" },
+        { "fdc": 170000, "g": 80, "note": "onion" },
+        { "fdc": 169230, "g": 15, "note": "garlic" },
+        { "fdc": 173410, "g": 30, "note": "butter" },
+        { "fdc": 174531, "g": 15, "note": "fish sauce" },
+        { "fdc": 173647, "g": 1500, "note": "water" }
+      ],
+      "yield_g": 2700,
+      "assumptions": "About 200 g of water evaporates; the macaroni takes up much of the rest.",
+      "servings": 6,
+      "cup_g": 237
+    },
+    {
+      "id": "tokwat-baboy",
+      "version": 1,
+      "name": "Tokwa't baboy",
+      "description": "Fried tofu and boiled pork in a soy-vinegar dressing.",
+      "aliases": ["tokwat baboy", "tokwa't baboy", "tokwa at baboy"],
+      "ingredients": [
+        { "fdc": 172451, "g": 300, "note": "fried tofu" },
+        { "fdc": 167812, "g": 300, "note": "pork belly, boiled then cubed" },
+        { "fdc": 174277, "g": 45, "note": "soy sauce" },
+        { "fdc": 172237, "g": 60, "note": "vinegar" },
+        { "fdc": 170000, "g": 60, "note": "onion" },
+        { "fdc": 170106, "g": 10, "note": "chili" },
+        { "fdc": 169655, "g": 5, "note": "sugar" }
+      ],
+      "fat_removed_g": 30,
+      "yield_g": 650,
+      "assumptions": "Boiling takes about 30 g of fat and some water out of the pork belly; the fat is not eaten.",
+      "servings": 4
+    },
+    {
+      "id": "chicken-inasal",
+      "version": 1,
+      "name": "Chicken inasal",
+      "description": "Bacolod-style grilled chicken marinated in calamansi, vinegar and lemongrass.",
+      "aliases": ["inasal", "chicken inasal", "inasal na manok"],
+      "ingredients": [
+        { "fdc": 172385, "g": 1000, "note": "4 chicken leg quarters with skin, edible portion; USDA thigh used" },
+        { "fdc": 168156, "g": 30, "note": "calamansi juice the chicken takes up; USDA lime juice used" },
+        { "fdc": 172237, "g": 30, "note": "vinegar the chicken takes up" },
+        { "fdc": 168573, "g": 30, "note": "lemongrass" },
+        { "fdc": 169230, "g": 20, "note": "garlic" },
+        { "fdc": 169231, "g": 20, "note": "ginger" },
+        { "fdc": 168833, "g": 15, "note": "brown sugar" },
+        { "fdc": 173468, "g": 8, "note": "salt" },
+        { "fdc": 171411, "g": 30, "note": "annatto oil for basting; USDA has no annatto oil, plain oil used" }
+      ],
+      "fat_removed_g": 40,
+      "yield_g": 870,
+      "assumptions": "Grilling costs about 30% of the chicken's weight; about 40 g of fat drips off. Half of the marinade is discarded.",
+      "servings": 4,
+      "serving_name": "1 piece"
+    },
+    {
+      "id": "goto",
+      "version": 1,
+      "name": "Goto",
+      "description": "Rice porridge with beef tripe and ginger.",
+      "aliases": ["goto", "lugaw na goto", "beef tripe porridge"],
+      "ingredients": [
+        { "fdc": 168883, "g": 200, "note": "glutinous rice, uncooked" },
+        { "fdc": 170599, "g": 300, "note": "beef tripe" },
+        { "fdc": 169231, "g": 30, "note": "ginger" },
+        { "fdc": 169230, "g": 20, "note": "garlic" },
+        { "fdc": 170000, "g": 80, "note": "onion" },
+        { "fdc": 174531, "g": 30, "note": "fish sauce" },
+        { "fdc": 171411, "g": 20, "note": "cooking oil" },
+        { "fdc": 173647, "g": 2000, "note": "water" }
+      ],
+      "yield_g": 2300,
+      "assumptions": "About 380 g of water evaporates.",
+      "servings": 6,
+      "cup_g": 237
+    },
+    {
+      "id": "ginisang-ampalaya",
+      "version": 1,
+      "name": "Ginisang ampalaya",
+      "description": "Sauteed bitter gourd with egg, tomato and a little ground pork.",
+      "aliases": ["ginisang ampalaya", "ampalaya with egg", "sauteed ampalaya"],
+      "ingredients": [
+        { "fdc": 168393, "g": 400, "note": "ampalaya" },
+        { "fdc": 171287, "g": 100, "note": "2 eggs" },
+        { "fdc": 167902, "g": 100, "note": "ground pork" },
+        { "fdc": 170457, "g": 150, "note": "tomato" },
+        { "fdc": 170000, "g": 80, "note": "onion" },
+        { "fdc": 169230, "g": 15, "note": "garlic" },
+        { "fdc": 174531, "g": 15, "note": "fish sauce" },
+        { "fdc": 171411, "g": 20, "note": "cooking oil" }
+      ],
+      "yield_g": 700,
+      "assumptions": "About 20% of the raw weight lost as water while sauteing.",
+      "servings": 4
+    },
+    {
+      "id": "kamote-cue",
+      "version": 1,
+      "name": "Kamote cue",
+      "description": "Sweet potato chunks fried in caramelized brown sugar, on a stick.",
+      "aliases": ["kamote cue", "kamotecue", "camote cue"],
+      "ingredients": [
+        { "fdc": 168482, "g": 600, "note": "kamote, peeled" },
+        { "fdc": 168833, "g": 120, "note": "brown sugar" },
+        { "fdc": 171411, "g": 60, "note": "oil absorbed while frying" }
+      ],
+      "yield_g": 690,
+      "assumptions": "Frying drives off about 15% of the sweet potato's weight as water. 6 sticks.",
+      "servings": 6,
+      "serving_name": "1 stick"
+    },
+    {
+      "id": "banana-cue",
+      "version": 1,
+      "name": "Banana cue",
+      "description": "Saba bananas fried in caramelized brown sugar, on a stick.",
+      "aliases": ["banana cue", "bananacue", "banana q"],
+      "ingredients": [
+        { "fdc": 169130, "g": 960, "note": "12 saba bananas, peeled; USDA ripe plantain used" },
+        { "fdc": 168833, "g": 150, "note": "brown sugar" },
+        { "fdc": 171411, "g": 60, "note": "oil absorbed while frying" }
+      ],
+      "yield_g": 1080,
+      "assumptions": "About 8% moisture loss while frying. 6 sticks of 2 bananas.",
+      "servings": 6,
+      "serving_name": "1 stick"
     }
   ]
 }

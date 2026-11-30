@@ -6,7 +6,8 @@
 // Method (see catalog/README.md):
 //   dish nutrient per 100 g = (sum of ingredient grams * value / 100
 //                              - removed fat) / finished weight * 100
-import { readFileSync, writeFileSync } from "node:fs";
+import { readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 
 const SOURCE_NAME = "Nouri recipe estimate (USDA SR Legacy ingredients)";
@@ -76,7 +77,7 @@ function main(outPath) {
 const here = new URL(".", import.meta.url);
 const { recipes } = JSON.parse(readFileSync(new URL("recipes.json", here), "utf8"));
 const { foods: usda } = JSON.parse(readFileSync(new URL("usda-ingredients.json", here), "utf8"));
-const rows = recipes.map((r) => ({ recipe: r, ...computeRecipe(r, usda) }));
+let rows = recipes.map((r) => ({ recipe: r, ...computeRecipe(r, usda) }));
 
 console.error("dish                                   kcal   prot   carb    fat  fiber  sugar  sodium  servings");
 for (const { recipe, per100: p, servings } of rows) {
@@ -86,6 +87,21 @@ for (const { recipe, per100: p, servings } of rows) {
 }
 
 if (outPath) {
+  // Dishes an earlier migration already inserted are left out, so each batch
+  // of new recipes gets its own small migration. Changing an existing dish
+  // needs an update migration instead (see catalog/README.md).
+  const migrationsDir = new URL("../supabase/migrations/", here);
+  const done = new Set();
+  for (const file of readdirSync(migrationsDir)) {
+    if (!file.endsWith(".sql") || new URL(file, migrationsDir).href === pathToFileURL(resolve(outPath)).href) continue;
+    for (const m of readFileSync(new URL(file, migrationsDir), "utf8").matchAll(/'recipe:([a-z0-9-]+)'/g)) done.add(m[1]);
+  }
+  const fresh = rows.filter(({ recipe }) => !done.has(recipe.id));
+  if (!fresh.length) {
+    console.error("\nno new dishes: every recipe is already in a migration");
+    return;
+  }
+  rows = fresh;
   const foodValues = rows
     .map(({ recipe: r, per100: p }) =>
       `    (${[

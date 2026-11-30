@@ -62,6 +62,16 @@
       "sodium_mg": 56,
       "sugar_g": null
     },
+    "168156": {
+      "description": "Lime juice, raw",
+      "protein_g": 0.42,
+      "fat_g": 0.07,
+      "carbohydrates_g": 8.42,
+      "kcal": 25,
+      "fiber_g": 0.4,
+      "sodium_mg": 2,
+      "sugar_g": 1.69
+    },
     "168165": {
       "description": "Raisins, dark, seedless (Includes foods for USDA's Food Distribution Program)",
       "protein_g": 3.3,
@@ -72,6 +82,16 @@
       "sodium_mg": 26,
       "sugar_g": 65.18
     },
+    "168393": {
+      "description": "Balsam-pear (bitter gourd), pods, raw",
+      "protein_g": 1,
+      "fat_g": 0.17,
+      "carbohydrates_g": 3.7,
+      "kcal": 17,
+      "fiber_g": 2.8,
+      "sodium_mg": 5,
+      "sugar_g": null
+    },
     "168416": {
       "description": "Drumstick leaves, raw",
       "protein_g": 9.4,
@@ -81,6 +101,16 @@
       "fiber_g": 2,
       "sodium_mg": 9,
       "sugar_g": null
+    },
+    "168448": {
+      "description": "Pumpkin, raw",
+      "protein_g": 1,
+      "fat_g": 0.1,
+      "carbohydrates_g": 6.5,
+      "kcal": 26,
+      "fiber_g": 0.5,
+      "sodium_mg": 1,
+      "sugar_g": 2.76
     },
     "168451": {
       "description": "Radishes, oriental, raw",
@@ -101,6 +131,36 @@
       "fiber_g": 2.2,
       "sodium_mg": 79,
       "sugar_g": 0.42
+    },
+    "168482": {
+      "description": "Sweet potato, raw, unprepared (Includes foods for USDA's Food Distribution Program)",
+      "protein_g": 1.57,
+      "fat_g": 0.05,
+      "carbohydrates_g": 20.12,
+      "kcal": 86,
+      "fiber_g": 3,
+      "sodium_mg": 55,
+      "sugar_g": 4.18
+    },
+    "168487": {
+      "description": "Taro leaves, raw",
+      "protein_g": 4.98,
+      "fat_g": 0.74,
+      "carbohydrates_g": 6.7,
+      "kcal": 42,
+      "fiber_g": 3.7,
+      "sodium_mg": 3,
+      "sugar_g": 3.01
+    },
+    "168573": {
+      "description": "Lemon grass (citronella), raw",
+      "protein_g": 1.82,
+      "fat_g": 0.49,
+      "carbohydrates_g": 25.31,
+      "kcal": 99,
+      "fiber_g": null,
+      "sodium_mg": 6,
+      "sugar_g": null
     },
     "168605": {
       "description": "Beef, retail cuts, separable fat, raw",
@@ -262,6 +322,16 @@
       "sodium_mg": 21,
       "sugar_g": 1.88
     },
+    "169736": {
+      "description": "Pasta, dry, enriched",
+      "protein_g": 13.04,
+      "fat_g": 1.51,
+      "carbohydrates_g": 74.67,
+      "kcal": 371,
+      "fiber_g": 3.2,
+      "sodium_mg": 6,
+      "sugar_g": 2.67
+    },
     "169742": {
       "description": "Rice noodles, dry",
       "protein_g": 5.95,
@@ -341,6 +411,16 @@
       "fiber_g": 1.5,
       "sodium_mg": 474,
       "sugar_g": 3.56
+    },
+    "170106": {
+      "description": "Peppers, hot chili, red, raw",
+      "protein_g": 1.87,
+      "fat_g": 0.44,
+      "carbohydrates_g": 8.81,
+      "kcal": 40,
+      "fiber_g": 1.5,
+      "sodium_mg": 9,
+      "sugar_g": 5.3
     },
     "170108": {
       "description": "Peppers, sweet, red, raw",
@@ -452,6 +532,16 @@
       "sodium_mg": 1671,
       "sugar_g": 2.26
     },
+    "170931": {
+      "description": "Spices, pepper, black",
+      "protein_g": 10.39,
+      "fat_g": 3.26,
+      "carbohydrates_g": 63.95,
+      "kcal": 251,
+      "fiber_g": 25.3,
+      "sodium_mg": 20,
+      "sugar_g": 0.64
+    },
     "171009": {
       "description": "Salad dressing, mayonnaise, regular",
       "protein_g": 0.96,
@@ -542,6 +632,16 @@
       "sodium_mg": 81,
       "sugar_g": 0
     },
+    "172451": {
+      "description": "Tofu, fried",
+      "protein_g": 18.82,
+      "fat_g": 20.18,
+      "carbohydrates_g": 8.86,
+      "kcal": 270,
+      "fiber_g": 3.9,
+      "sodium_mg": 16,
+      "sugar_g": 2.72
+    },
     "172802": {
       "description": "Wonton wrappers (includes egg roll wrappers)",
       "protein_g": 9.8,
@@ -561,6 +661,16 @@
       "fiber_g": 0.2,
       "sodium_mg": 10600,
       "sugar_g": 0
+    },
+    "172968": {
+      "description": "Frankfurter, meat",
+      "protein_g": 10.26,
+      "fat_g": 25.76,
+      "carbohydrates_g": 4.17,
+      "kcal": 290,
+      "fiber_g": 0,
+      "sodium_mg": 1090,
+      "sugar_g": null
     },
     "173410": {
       "description": "Butter, salted",
@@ -591,6 +701,16 @@
       "fiber_g": 0,
       "sodium_mg": 4,
       "sugar_g": 0
+    },
+    "173675": {
+      "description": "Fish, milkfish, raw",
+      "protein_g": 20.53,
+      "fat_g": 6.73,
+      "carbohydrates_g": 0,
+      "kcal": 148,
+      "fiber_g": 0,
+      "sodium_mg": 72,
+      "sugar_g": null
     },
     "174256": {
       "description": "Mung beans, mature seeds, raw",

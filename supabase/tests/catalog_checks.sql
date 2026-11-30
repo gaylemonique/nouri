@@ -12,8 +12,15 @@ do $$
 declare
   v_recipe_source constant text := 'Nouri recipe estimate (USDA SR Legacy ingredients)';
 begin
-  assert (select count(*) from public.foods where source_name = v_recipe_source) = 24,
-    'expected 24 recipe dishes';
+  assert (select count(*) from public.foods where source_name = v_recipe_source) = 39,
+    'expected 39 recipe dishes';
+  assert (select count(*) from public.foods where source_name = 'USDA FoodData Central (SR Legacy)') = 87,
+    'expected 87 USDA plain foods';
+  assert not exists (
+      select 1 from public.foods
+       where source_name = 'USDA FoodData Central (SR Legacy)'
+         and (verification_status <> 'verified' or source_ref not like 'fdc:%')),
+    'USDA foods are verified and point at an FDC record';
   assert not exists (
       select 1 from public.foods
        where source_name = v_recipe_source and verification_status <> 'estimated'),
@@ -65,6 +72,33 @@ begin
     'search: lumpia';
   assert exists (select 1 from public.search_foods('pan de sal') where source_ref = 'recipe:pandesal'),
     'search: pan de sal';
+
+  -- Second catalog batch: Tagalog names for plain foods and the new dishes.
+  assert exists (select 1 from public.search_foods('kamote') where source_ref = 'fdc:168484'), 'search: kamote';
+  assert exists (select 1 from public.search_foods('pechay') where source_ref = 'fdc:170391'), 'search: pechay';
+  assert exists (select 1 from public.search_foods('toyo') where source_ref = 'fdc:174277'), 'search: toyo';
+  assert exists (select 1 from public.search_foods('kalabasa') where source_ref = 'fdc:168449'), 'search: kalabasa (plain)';
+  assert exists (select 1 from public.search_foods('kalabasa') where source_ref = 'recipe:ginataang-kalabasa-at-sitaw'),
+    'search: kalabasa (dish)';
+  assert exists (select 1 from public.search_foods('inasal') where source_ref = 'recipe:chicken-inasal'), 'search: inasal';
+  assert exists (select 1 from public.search_foods('tokwa''t baboy') where source_ref = 'recipe:tokwat-baboy'),
+    'search: apostrophe in tokwa''t baboy';
+
+  -- One slice of white bread: 29 g at 266 kcal per 100 g = 77.14 kcal.
+  select f.id, s.id into v_food, v_piece
+    from public.foods f
+    join public.food_servings s on s.food_id = f.id and s.serving_name = '1 slice'
+   where f.source_ref = 'fdc:174924';
+  r := public.log_food_item(gen_random_uuid(), current_date, 'breakfast', v_food, 1, v_piece);
+  assert r.calories = 77.14, format('1 slice bread kcal: %s', r.calories);
+
+  -- One tablespoon of oil: 13.6 g at 884 kcal per 100 g = 120.22 kcal, 13.6 g fat.
+  select f.id, s.id into v_food, v_piece
+    from public.foods f
+    join public.food_servings s on s.food_id = f.id and s.serving_name = '1 tbsp'
+   where f.source_ref = 'fdc:172370';
+  r := public.log_food_item(gen_random_uuid(), current_date, 'lunch', v_food, 1, v_piece);
+  assert r.calories = 120.22 and r.fat_g = 13.6, format('1 tbsp oil: %s kcal, %s g fat', r.calories, r.fat_g);
 
   -- One pandesal: 35 g piece at 330.47 kcal per 100 g = 115.66 kcal.
   select f.id, s.id into v_food, v_piece
