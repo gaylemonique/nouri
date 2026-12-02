@@ -24,8 +24,8 @@ export function ChoiceGroup<T extends string>({
             role="radio"
             aria-checked={selected}
             onClick={() => onChange(o.value)}
-            className={`min-h-10 rounded-full border px-3.5 text-sm transition-colors duration-150 ${
-              selected ? "border-accent bg-accent-soft font-bold text-accent" : "border-line text-ink hover:border-ink-muted"
+            className={`min-h-11 rounded-full border px-3.5 text-sm transition-colors duration-150 ${
+              selected ? "border-accent bg-surface font-bold text-accent" : "border-line text-ink hover:border-ink-muted"
             }`}
           >
             {o.label}

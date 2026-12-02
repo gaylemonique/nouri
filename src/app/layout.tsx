@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Fredoka, Nunito } from "next/font/google";
 import type { ReactNode } from "react";
+import { themeBootScript } from "@/features/settings/theme-boot";
 import { Providers } from "./providers";
 import "./globals.css";
 
@@ -20,15 +21,17 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#fff9ec" },
-    { media: "(prefers-color-scheme: dark)", color: "#1a201b" },
-  ],
+  themeColor: "#fafaf7",
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
+  // data-theme is set by themeBootScript before React loads, so the server
+  // HTML and the live attribute differ on purpose.
   return (
-    <html lang="en" className={`${ui.variable} ${rounded.variable}`}>
+    <html lang="en" className={`${ui.variable} ${rounded.variable}`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeBootScript }} />
+      </head>
       <body className="bg-paper text-ink antialiased">
         <Providers>{children}</Providers>
       </body>

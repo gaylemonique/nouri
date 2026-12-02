@@ -10,13 +10,13 @@ The full rules and the reason for each are in `docs/design.md`. Read it before a
 
 ## Tokens
 
-Direction: friendly and a little playful, a kitchen notebook rather than a fitness dashboard. Butter-cream page, pandan green accent, and soft food-coloured tints (tomato, mango, ube) used sparingly.
+Direction: friendly and a little playful, a kitchen notebook rather than a fitness dashboard. Soft white page, pandan green accent for actions and progress only, and soft food-coloured tints (tomato, mango, ube) used sparingly.
 
-All colour comes from the tokens in `src/app/globals.css`, exposed to Tailwind as `paper`, `surface`, `ink`, `ink-muted`, `line`, `accent`, `accent-ink`, `accent-soft`, `protein`, `protein-soft`, `carbs`, `carbs-soft`, `fat`, `fat-soft`. Light and dark values switch on `prefers-color-scheme`.
+All colour comes from the tokens in `src/app/globals.css`, exposed to Tailwind as `paper`, `surface`, `ink`, `ink-muted`, `line`, `accent`, `accent-ink`, `protein`, `protein-soft`, `carbs`, `carbs-soft`, `fat`, `fat-soft`. Light is the default; dark values apply under `:root[data-theme="dark"]`, set from the Appearance setting in Profile.
 
 - Never write a hex value, a Tailwind palette colour (`gray-500`, `green-600`) or an opacity hack in a component. Need a new colour? Add a token to both themes, give it a reason in `docs/design.md`, and check its contrast in both themes.
-- `accent` is pandan green: the active tab, the one primary action on a screen, progress toward a target, text links. `accent-soft` backs the within-target calorie card, selected chips and the active nav pill.
-- Over target is never accent. Past 100% a bar fills in `ink`, the calorie card drops its tint, and the copy says "over target" in words.
+- `accent` is pandan green: the active tab, the one primary action on a screen, progress toward a target, text links. Never fill a card, chip or nav item with green: cards are `surface` with a `line` border, the selected chip is an accent border and accent text.
+- Over target is never accent. Past 100% a bar fills in `ink`, and the copy says "over target" in words.
 - `protein` / `carbs` / `fat` mark those macros only (bars, dots), so a bar can be read without its label. Their `-soft` tints fill whole tiles with no border; text on a tint stays `ink` or `ink-muted`, never the strong macro colour.
 
 ## Type
@@ -27,9 +27,9 @@ All colour comes from the tokens in `src/app/globals.css`, exposed to Tailwind a
 
 ## Shape, space, layout
 
-- `rounded-card` (16 px) for cards and tiles, `rounded-xl` (12 px) for buttons and inputs, `rounded-t-lg` for chart bars, `rounded-t-3xl` for sheets. `rounded-full` only for choice chips, the active nav pill and round icon buttons.
+- `rounded-card` (16 px) for cards and tiles, `rounded-xl` (12 px) for buttons and inputs, `rounded-t-lg` for chart bars, `rounded-t-3xl` for sheets. `rounded-full` only for choice chips and round icon buttons.
 - Borders (`border-line`) and soft tints, not shadows. Only a sheet or dialog floats.
-- Mobile first: 16 px gutter (`px-4`), content capped at `max-w-md`, bottom navigation with safe-area padding.
+- Mobile first: 16 px gutter (`px-4`), content capped at `max-w-md`, bottom navigation with safe-area padding. The active tab is marked by green, an extra-bold label and a 3 px `bg-accent` bar on its top edge, never by colour alone.
 - Lists are full-width divided rows (`divide-y divide-line border-y border-line`), not cards. Cards are kept for the calorie summary and panels that must stand apart.
 - Tap targets at least 44 px (`h-11`, `size-11`; primary buttons `h-12`).
 

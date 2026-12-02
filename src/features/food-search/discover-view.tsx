@@ -13,6 +13,7 @@ import { useOnline } from "@/features/food-diary/sync-queue";
 import { useToday } from "@/hooks/use-today";
 import type { CatalogFood } from "@/services/repositories/food-repository";
 import { formatGrams, formatKcal, parseLogDate, relativeDayLabel, toLogDate } from "@/utils/format";
+import { useFavorites } from "./use-favorites";
 import { useDebounced, useFilipinoDishes, useFoodSearch, useRecentFoods } from "./use-food-search";
 
 type Filter = "all" | "filipino" | "rice" | "protein" | "fruit";
@@ -115,8 +116,15 @@ export function DiscoverView() {
 function Browse({ onOpen }: { onOpen: (f: CatalogFood) => void }) {
   const recent = useRecentFoods();
   const dishes = useFilipinoDishes();
+  const favorites = useFavorites();
   return (
     <div className="space-y-6">
+      {favorites.data?.length ? (
+        <section>
+          <SectionTitle>Favorites</SectionTitle>
+          <FoodList foods={favorites.data} onOpen={onOpen} />
+        </section>
+      ) : null}
       <section>
         <SectionTitle>Recent</SectionTitle>
         {recent.data?.length ? (

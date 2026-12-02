@@ -8,26 +8,25 @@ People log meals several times a day, often one-handed, often while eating. Ever
 
 ## Direction
 
-Friendly and a little playful, like a kitchen notebook, not a fitness dashboard. Colour comes from food (pandan, tomato, mango, ube) and stays in a few soft tints on a butter-cream page. White and grey alone felt cold and formal; more than these colours turns into noise.
+Friendly and a little playful, like a kitchen notebook, not a fitness dashboard. Colour comes from food (pandan, tomato, mango, ube) on a soft white page. Green marks actions and progress only; it no longer fills cards, chips or the nav, which made the app feel heavy. The macro tints stay for the food sheet tiles. More colours than these turn into noise.
 
 ## Colour
 
 | Token | Light | Dark | Why |
 | --- | --- | --- | --- |
-| `paper` | `#fff9ec` | `#1a201b` | Butter cream. Warmer than white, so the app feels like a kitchen, not an office. Dark is a deep green-black, not grey. |
-| `surface` | `#ffffff` | `#232a24` | Cards and the nav bar sit one step off the page. |
-| `ink` | `#29382c` | `#eef3ea` | Dark green-charcoal instead of black, matching the green accent. |
-| `ink-muted` | `#5a6857` | `#a9b5a6` | Secondary text. At least 4.8:1 on paper, surface and every soft tint in both themes. |
-| `line` | `#efe3c9` | `#35413a` | Hairline borders only. |
+| `paper` | `#fafaf7` | `#161716` | Soft white, a touch warm so it isn't clinical. Dark is neutral charcoal; the earlier green-black read as muddy. |
+| `surface` | `#ffffff` | `#202120` | Cards and the nav bar sit one step off the page. |
+| `ink` | `#29382c` | `#f1f1ee` | Dark green-charcoal instead of black, matching the green accent. |
+| `ink-muted` | `#5a6857` | `#a8a9a4` | Secondary text. At least 4.5:1 on paper, surface and every soft tint in both themes. |
+| `line` | `#e8e6df` | `#34352f` | Hairline borders only. Cards are white with a hairline, not tinted. |
 | `accent` | `#237a4a` | `#86d6a0` | Pandan green: the active tab, the one primary action per screen, progress toward a target, text links. |
-| `accent-soft` | `#e1f2e2` | `#244030` | The within-target calorie card, the selected chip, the active nav pill. |
 | `protein` / `protein-soft` | `#d4503a` / `#ffe4dc` | `#f39079` / `#43271f` | Tomato. |
 | `carbs` / `carbs-soft` | `#b97d10` / `#ffefc2` | `#f4c45c` / `#3d3118` | Mango. Its soft tint also backs the offline line. |
 | `fat` / `fat-soft` | `#7a5fc4` / `#ece5fb` | `#bba6f2` / `#2e2846` | Ube. |
 
 One colour per macro, so a bar can be read without its label. The strong macro colours are for marks (bars, dots) and pass 3:1 against every ground; text on a tint stays `ink` or `ink-muted`. Soft tints fill whole tiles or cards with no border.
 
-Theme follows the device setting (`prefers-color-scheme`). There is no in-app toggle yet.
+Light is the default. People can pick Light, Dark or Match phone in Profile > App settings (`src/features/settings/`). The choice is applied by a small script in `<head>` before the first paint, as `data-theme` on `<html>`, so dark never flashes white.
 
 ## Type
 
@@ -38,7 +37,7 @@ Both are bundled by `next/font` at build time, so the native app works offline.
 
 ## Shape and space
 
-- Radii: cards 16 px (`rounded-card`), controls 12 px (`rounded-xl`), chart bars 8 px, sheets 24 px at the top. Choice chips and the active nav pill are fully round; nothing else is.
+- Radii: cards 16 px (`rounded-card`), controls 12 px (`rounded-xl`), chart bars 8 px, sheets 24 px at the top. Choice chips and round icon buttons are fully round; nothing else is.
 - Borders and tints, not shadows. A sheet or dialog is the only thing that floats.
 - 16 px side gutter, content column capped at 448 px, so a phone held in landscape or a tablet doesn't stretch lines across the screen.
 
@@ -46,7 +45,7 @@ Both are bundled by `next/font` at build time, so the native app works offline.
 
 Five tabs fixed to the bottom: Home, Diary, Discover, Progress, Profile. Labels are always visible (icons alone are guesswork). Each tab is at least 56 px tall. The bar pads itself with `env(safe-area-inset-bottom)` so it clears the iPhone home indicator and Android gesture bar, and `viewport-fit=cover` lets the paper colour run behind the status bar.
 
-Icons are Lucide at 1.6 stroke, 2.1 when active, and the active icon sits in a pandan pill. They are used only in the nav and on add buttons, where a picture helps people find things faster.
+Icons are Lucide at 1.6 stroke. The active tab is green with a 2.1 stroke, an extra-bold label and a short green bar at the top edge, so it never relies on colour alone. The active tab also gets an extra-bold label and a 3 px green bar at the top edge, so it does not rely on colour alone (the active green and inactive grey are close in brightness). They are used only in the nav and on add buttons, where a picture helps people find things faster.
 
 ## Screens
 
@@ -54,7 +53,7 @@ Icons are Lucide at 1.6 stroke, 2.1 when active, and the active icon sits in a p
 | --- | --- | --- |
 | Home | How much can I still eat today? | kcal left as the largest number, one calorie bar, three macro bars, meals with an add button each |
 | Diary | What did I eat, and is it right? | day switcher, day totals, meals with every entry; tapping an entry opens it for editing |
-| Discover | What is this food worth? | search by English or Tagalog name, type filters, recent foods, Filipino dishes |
+| Discover | What is this food worth? | search by English or Tagalog name, type filters, favorites, recent foods, Filipino dishes |
 | Food sheet | How much am I adding? | live kcal and macros for the chosen serving and quantity, serving choice or grams, meal, one primary button |
 | Progress | Am I close to my targets over time? | 7-day bars against a dashed target line, 30-day grid of days within target, today's macro split |
 | Sign in | How do I get in? | one form with a Sign in / Create account switch, password show toggle, errors in plain words |
