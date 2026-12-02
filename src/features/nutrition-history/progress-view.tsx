@@ -5,6 +5,7 @@ import { useState } from "react";
 import { ScreenHeader, SectionTitle } from "@/components/shared/screen";
 import { ChoiceGroup } from "@/components/ui/choice-group";
 import { dayStatus, summarizeDays, TARGET_BAND, type DayStatus } from "@/domain/goals/day-status";
+import { wholePercents } from "@/domain/goals/macro-split";
 import { useSession } from "@/features/auth/use-session";
 import { useOnline } from "@/features/food-diary/sync-queue";
 import { useGoals } from "@/features/profile/use-profile";
@@ -87,6 +88,7 @@ function Week({ days, target }: { days: ProgressDay[]; target: number }) {
     { label: "Fat", kcal: todayRow.fat_g * 9, fill: "bg-fat" },
   ];
   const macroSum = macroKcal.reduce((a, m) => a + m.kcal, 0);
+  const macroPercents = wholePercents(macroKcal.map((m) => m.kcal));
 
   return (
     <div className="space-y-8">
@@ -151,9 +153,9 @@ function Week({ days, target }: { days: ProgressDay[]; target: number }) {
               ))}
             </div>
             <ul className="mt-3 grid grid-cols-3 gap-2 text-sm">
-              {macroKcal.map((m) => (
+              {macroKcal.map((m, i) => (
                 <li key={m.label}>
-                  <span className="block font-bold">{Math.round((m.kcal / macroSum) * 100)}%</span>
+                  <span className="block font-bold">{macroPercents[i]}%</span>
                   <span className="flex items-center gap-1.5 text-ink-muted">
                     <span aria-hidden className={`inline-block h-2.5 w-1 rounded-full ${m.fill}`} />
                     {m.label}

@@ -16,14 +16,20 @@ import { formatGrams, formatKcal, parseLogDate, relativeDayLabel, toLogDate } fr
 import { useFavorites } from "./use-favorites";
 import { useDebounced, useFilipinoDishes, useFoodSearch, useRecentFoods } from "./use-food-search";
 
-type Filter = "all" | "filipino" | "rice" | "protein" | "fruit";
+type Filter = "all" | "filipino" | "grains" | "protein" | "dairy" | "vegetables" | "fruit" | "drinks" | "snacks" | "condiments";
 
+// Every category that has foods is reachable by one chip. Desserts and
+// packaged food have none yet; add them here when they do.
 const FILTERS: { value: Filter; label: string; categories: string[] | null }[] = [
   { value: "all", label: "All", categories: null },
   { value: "filipino", label: "Filipino dishes", categories: ["filipino_dish"] },
-  { value: "rice", label: "Rice", categories: ["rice_and_grains"] },
-  { value: "protein", label: "Meat, fish, eggs", categories: ["meat_and_poultry", "seafood", "eggs_and_dairy"] },
+  { value: "grains", label: "Rice, bread, noodles", categories: ["rice_and_grains"] },
+  { value: "protein", label: "Meat, fish, eggs, dairy", categories: ["meat_and_poultry", "seafood", "eggs_and_dairy"] },
+  { value: "vegetables", label: "Vegetables", categories: ["vegetables"] },
   { value: "fruit", label: "Fruit", categories: ["fruits"] },
+  { value: "drinks", label: "Drinks", categories: ["beverages"] },
+  { value: "snacks", label: "Snacks", categories: ["snacks"] },
+  { value: "condiments", label: "Sauces, oils", categories: ["condiments_and_sauces"] },
 ];
 
 export function DiscoverView() {
