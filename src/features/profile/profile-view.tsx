@@ -9,13 +9,16 @@ import { useSignOut } from "@/features/auth/use-sign-out";
 import { usePendingCount } from "@/features/food-diary/sync-queue";
 import { THEME_OPTIONS } from "@/features/settings/theme-boot";
 import { useTheme } from "@/features/settings/use-theme";
-import { formatKcal } from "@/utils/format";
+import { formatKcal, parseLogDate } from "@/utils/format";
 import { DeleteAccount } from "./delete-account";
+import { AboutYouForm } from "./about-you-form";
 import { GoalsForm } from "./goals-form";
-import { ACTIVITY_LEVELS, labelFor, TRACKING_OBJECTIVES } from "./profile-options";
-import { useGoals, useProfile, useSaveGoals } from "./use-profile";
+import { ACTIVITY_LEVELS, DIETARY_PREFERENCES, labelFor, TRACKING_OBJECTIVES } from "./profile-options";
+import { useGoals, useProfile, useSaveGoals, useUpdateProfile } from "./use-profile";
 
 const grams = (n: number | null | undefined) => (n === null || n === undefined ? null : `${n} g`);
+const birthDate = (s: string | null | undefined) =>
+  parseLogDate(s)?.toLocaleDateString(undefined, { day: "numeric", month: "long", year: "numeric" }) ?? null;
 
 export function ProfileView() {
   const { session } = useSession();
@@ -24,11 +27,12 @@ export function ProfileView() {
   const profile = useProfile(userId);
   const goals = useGoals(userId);
   const saveGoals = useSaveGoals(userId);
+  const updateProfile = useUpdateProfile(userId);
   const signOut = useSignOut();
   const pending = usePendingCount();
   const [confirmSignOut, setConfirmSignOut] = useState(false);
   const [editingGoals, setEditingGoals] = useState(false);
-  const [notice, setNotice] = useState<string | null>(null);
+  const [editingDetails, setEditingDetails] = useState(false);
 
   const p = profile.data;
   const g = goals.data;
@@ -59,18 +63,30 @@ export function ProfileView() {
         </section>
 
         <section>
-          <SectionTitle aside={<EditButton label="Edit your details" onClick={() => setNotice("Editing your details is not built yet.")} />}>
+          <SectionTitle aside={<EditButton label="Edit your details" onClick={() => setEditingDetails(true)} />}>
             About you
           </SectionTitle>
           <Rows>
             <Row label="Height" value={p?.height_cm ? `${p.height_cm} cm` : null} />
             <Row label="Weight" value={p?.current_weight_kg ? `${p.current_weight_kg} kg` : null} />
+            <Row label="Date of birth" value={birthDate(p?.date_of_birth)} />
             <Row label="Activity" value={labelFor(ACTIVITY_LEVELS, p?.activity_level)} />
             <Row label="Goal" value={labelFor(TRACKING_OBJECTIVES, p?.tracking_objective)} />
+            <Row label="Food" value={labelFor(DIETARY_PREFERENCES, p?.dietary_preference)} />
           </Rows>
-          {notice ? (
-            <p role="status" className="mt-2 text-sm text-ink-muted">
-              {notice}
+          {updateProfile.isError ? (
+            <p role="alert" className="mt-2 text-sm">
+              Couldn&apos;t save your details, so they are back to what they were. Try again.
+            </p>
+          ) : updateProfile.isPaused ? (
+            // Offline the save waits for a connection. It lives in memory only,
+            // so say so instead of letting it vanish when the app closes.
+            // ponytail: if the app does close, the paused save is lost while the
+            // optimistic values stay in the persisted cache until the next
+            // refetch (useSaveGoals has the same gap). Fix: persist paused
+            // mutations and resume them on launch, or skip optimism offline.
+            <p role="status" className="mt-2 text-sm">
+              Your details will save when you&apos;re back online. Keep Nouri open until then.
             </p>
           ) : (
             <p className="mt-2 text-xs text-ink-muted">All optional. Used only to suggest targets, which you can change.</p>
@@ -128,6 +144,22 @@ export function ProfileView() {
                 // and shows the message under the targets.
                 saveGoals.mutate(input);
                 setEditingGoals(false);
+              }}
+            />
+          </div>
+        ) : null}
+      </Sheet>
+
+      <Sheet open={editingDetails} onClose={() => setEditingDetails(false)} title="About you">
+        {editingDetails ? (
+          <div className="pt-4">
+            <AboutYouForm
+              initial={p}
+              onSubmit={async (details) => {
+                // Optimistic, like the targets: a failure rolls the rows back
+                // and shows the message under them.
+                updateProfile.mutate(details);
+                setEditingDetails(false);
               }}
             />
           </div>
