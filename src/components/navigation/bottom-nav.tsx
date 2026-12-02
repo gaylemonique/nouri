@@ -32,13 +32,13 @@ export function BottomNav() {
               <Link
                 href={href}
                 aria-current={active ? "page" : undefined}
-                className={`flex min-h-14 flex-col items-center justify-center gap-1 text-[0.6875rem] font-semibold transition-colors duration-150 ${
-                  active ? "text-accent" : "text-ink-muted hover:text-ink"
+                className={`relative flex min-h-14 flex-col items-center justify-center gap-1 text-[0.6875rem] transition-colors duration-150 ${
+                  active ? "font-extrabold text-accent" : "font-semibold text-ink-muted hover:text-ink"
                 }`}
               >
-                <span className={`grid h-7 w-14 place-items-center rounded-full transition-colors duration-150 ${active ? "bg-accent-soft" : ""}`}>
-                  <Icon aria-hidden size={22} strokeWidth={active ? 2.1 : 1.6} />
-                </span>
+                {/* A bar, not only colour, marks the current tab (WCAG 1.4.1). */}
+                {active ? <span aria-hidden className="absolute inset-x-5 top-0 h-[3px] rounded-b-full bg-accent" /> : null}
+                <Icon aria-hidden size={22} strokeWidth={active ? 2.1 : 1.6} />
                 {label}
               </Link>
             </li>

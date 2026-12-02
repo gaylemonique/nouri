@@ -23,12 +23,12 @@ export function CalorieSummary({ eaten, target }: { eaten: number; target: numbe
 
   const remaining = target - eaten;
   const over = remaining < 0;
-  // Within target the card sits on the pandan tint; over target it goes plain
-  // so the ink bar and the words carry the news, never the accent.
+  // A plain white card either way: the bar (accent, or ink once over) and the
+  // words carry the news.
   return (
     <section
       aria-label="Calories today"
-      className={`rounded-card border px-4 pt-4 pb-5 ${over ? "border-line bg-surface" : "border-transparent bg-accent-soft"}`}
+      className="rounded-card border border-line bg-surface px-4 pt-4 pb-5"
     >
       <p className="font-display text-5xl font-bold leading-none">
         {formatKcal(Math.abs(remaining))}

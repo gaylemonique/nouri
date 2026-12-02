@@ -3,14 +3,13 @@
 /* Tokens. Reasons for each choice are in docs/design.md. Mirrored in the
    Nouri design system in Claude Design (link in docs/handoff-ui.md). */
 :root {
-  --paper: #fff9ec;
+  --paper: #fafaf7;
   --surface: #ffffff;
   --ink: #29382c;
   --ink-muted: #5a6857;
-  --line: #efe3c9;
+  --line: #e8e6df;
   --accent: #237a4a;
   --accent-ink: #ffffff;
-  --accent-soft: #e1f2e2;
   --protein: #d4503a;
   --protein-soft: #ffe4dc;
   --carbs: #b97d10;
@@ -19,24 +18,24 @@
   --fat-soft: #ece5fb;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --paper: #1a201b;
-    --surface: #232a24;
-    --ink: #eef3ea;
-    --ink-muted: #a9b5a6;
-    --line: #35413a;
-    --accent: #86d6a0;
-    --accent-ink: #12301e;
-    --accent-soft: #244030;
-    --protein: #f39079;
-    --protein-soft: #43271f;
-    --carbs: #f4c45c;
-    --carbs-soft: #3d3118;
-    --fat: #bba6f2;
-    --fat-soft: #2e2846;
-  }
+/* Dark, chosen in Profile > App settings. Neutral charcoal, no green cast. */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #161716;
+  --surface: #202120;
+  --ink: #f1f1ee;
+  --ink-muted: #a8a9a4;
+  --line: #34352f;
+  --accent: #86d6a0;
+  --accent-ink: #12301e;
+  --protein: #f39079;
+  --protein-soft: #43271f;
+  --carbs: #f4c45c;
+  --carbs-soft: #3d3118;
+  --fat: #bba6f2;
+  --fat-soft: #2e2846;
 }
+
 
 @theme inline {
   --color-paper: var(--paper);
@@ -46,7 +45,6 @@
   --color-line: var(--line);
   --color-accent: var(--accent);
   --color-accent-ink: var(--accent-ink);
-  --color-accent-soft: var(--accent-soft);
   --color-protein: var(--protein);
   --color-protein-soft: var(--protein-soft);
   --color-carbs: var(--carbs);
@@ -61,6 +59,7 @@
 }
 
 html {
+  color-scheme: light;
   background: var(--paper);
   color: var(--ink);
   -webkit-tap-highlight-color: transparent;

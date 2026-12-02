@@ -2,10 +2,13 @@
 
 import { useState, type ReactNode } from "react";
 import { ScreenHeader, SectionTitle } from "@/components/shared/screen";
+import { ChoiceGroup } from "@/components/ui/choice-group";
 import { Sheet } from "@/components/ui/sheet";
 import { useSession } from "@/features/auth/use-session";
 import { useSignOut } from "@/features/auth/use-sign-out";
 import { usePendingCount } from "@/features/food-diary/sync-queue";
+import { THEME_OPTIONS } from "@/features/settings/theme-boot";
+import { useTheme } from "@/features/settings/use-theme";
 import { formatKcal } from "@/utils/format";
 import { DeleteAccount } from "./delete-account";
 import { GoalsForm } from "./goals-form";
@@ -73,6 +76,8 @@ export function ProfileView() {
             <p className="mt-2 text-xs text-ink-muted">All optional. Used only to suggest targets, which you can change.</p>
           )}
         </section>
+
+        <AppSettings />
 
         <section>
           <SectionTitle>About the numbers</SectionTitle>
@@ -150,5 +155,18 @@ function Row({ label, value }: { label: string; value: string | null }) {
       <dt>{label}</dt>
       <dd className={value ? "font-bold" : "text-ink-muted"}>{value ?? "Not set"}</dd>
     </div>
+  );
+}
+
+function AppSettings() {
+  const { choice, setTheme } = useTheme();
+  return (
+    <section>
+      <SectionTitle>App settings</SectionTitle>
+      <p aria-hidden className="mb-2 text-sm font-semibold">
+        Appearance
+      </p>
+      <ChoiceGroup label="Appearance" options={THEME_OPTIONS} value={choice} onChange={setTheme} />
+    </section>
   );
 }
