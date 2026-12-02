@@ -54,7 +54,7 @@ Icons are Lucide at 1.6 stroke, 2.1 when active, and the active icon sits in a p
 | --- | --- | --- |
 | Home | How much can I still eat today? | kcal left as the largest number, one calorie bar, three macro bars, meals with an add button each |
 | Diary | What did I eat, and is it right? | day switcher, day totals, meals with every entry; tapping an entry opens it for editing |
-| Discover | What is this food worth? | search by English or Tagalog name, type filters, recent foods, Filipino dishes |
+| Discover | What is this food worth? | search by English or Tagalog name, type filters, favorites, recent foods, Filipino dishes |
 | Food sheet | How much am I adding? | live kcal and macros for the chosen serving and quantity, serving choice or grams, meal, one primary button |
 | Progress | Am I close to my targets over time? | 7-day bars against a dashed target line, 30-day grid of days within target, today's macro split |
 | Sign in | How do I get in? | one form with a Sign in / Create account switch, password show toggle, errors in plain words |

@@ -1,5 +1,6 @@
 "use client";
 
+import { Star } from "lucide-react";
 import { useState } from "react";
 import { ChoiceGroup } from "@/components/ui/choice-group";
 import { Sheet } from "@/components/ui/sheet";
@@ -7,7 +8,9 @@ import { Stepper } from "@/components/ui/stepper";
 import { calculateConsumed } from "@/domain/nutrition/calculate";
 import type { CatalogFood } from "@/services/repositories/food-repository";
 import { formatGrams, formatKcal } from "@/utils/format";
+import { useIsFavorite, useToggleFavorite } from "@/features/food-search/use-favorites";
 import { MEALS, mealLabel, type MealType } from "./meals";
+import { useOnline } from "./sync-queue";
 import { useAddFood, useDeleteEntry, useUpdateEntry, type DayEntry } from "./use-diary";
 
 export type FoodSheetStart =
@@ -100,10 +103,13 @@ function FoodSheetBody({
 
   return (
     <div className="space-y-6 pt-1">
-      <p className="text-sm text-ink-muted">
-        {food.source}
-        {food.verification === "estimated" ? ". Values change with how it is cooked." : null}
-      </p>
+      <div className="flex items-start gap-3">
+        <p className="min-w-0 flex-1 text-sm text-ink-muted">
+          {food.source}
+          {food.verification === "estimated" ? ". Values change with how it is cooked." : null}
+        </p>
+        {start.mode === "add" ? <FavoriteToggle food={start.food} /> : null}
+      </div>
 
       <section aria-label="Nutrition for this amount">
         <p className="text-sm text-ink-muted">{formatGrams(consumed.grams)} g</p>
@@ -188,6 +194,35 @@ function FoodSheetBody({
           </button>
         ) : null}
       </div>
+    </div>
+  );
+}
+
+// Favorites need the server (no offline queue), so offline the star is
+// disabled with a line saying why instead of flipping and flipping back.
+function FavoriteToggle({ food }: { food: CatalogFood }) {
+  const saved = useIsFavorite(food.id);
+  const toggle = useToggleFavorite();
+  const online = useOnline();
+  const note = !online ? "Saving favorites needs a connection." : toggle.isError ? "Not saved. Try again." : null;
+  return (
+    <div className="-mt-2 -mr-2 flex shrink-0 flex-col items-end">
+      <button
+        type="button"
+        aria-pressed={saved}
+        aria-label={saved ? "Remove from favorites" : "Save to favorites"}
+        aria-describedby={note ? `fav-note-${food.id}` : undefined}
+        disabled={!online}
+        onClick={() => toggle.mutate({ food, save: !saved })}
+        className="grid size-11 place-items-center rounded-full text-ink-muted hover:text-ink disabled:opacity-50"
+      >
+        <Star aria-hidden size={22} className={saved ? "fill-accent text-accent" : undefined} />
+      </button>
+      {note ? (
+        <p id={`fav-note-${food.id}`} role="status" className="max-w-36 text-right text-xs text-ink-muted">
+          {note}
+        </p>
+      ) : null}
     </div>
   );
 }
